@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Armador de Mazos Inteligente de Yu-Gi-Oh! - Construye tu mazo, prueba contra la IA y domina el juego.">
+    <title>Yu-Gi-Oh! Deck Master — Armador de Mazos Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===== LANDING SCREEN ===== -->
+    <section id="screen-landing" class="screen active">
+        <div class="particle-bg" id="particles"></div>
+        <div class="landing-content">
+            <div class="logo-wrapper">
+                <div class="logo-glow"></div>
+                <h1 class="logo-title">
+                    <span class="logo-yu">YU-GI-OH!</span>
+                    <span class="logo-deck">DECK MASTER</span>
+                </h1>
+                <p class="logo-subtitle">Armador de Mazos Inteligente</p>
+            </div>
+            <div class="landing-actions">
+                <button id="btn-start-builder" class="btn btn-primary btn-glow">
+                    <span class="btn-icon"></span> ARMAR MI MAZO
+                </button>
+                <button id="btn-quick-duel" class="btn btn-secondary">
+                    <span class="btn-icon"></span> DUELO RÁPIDO
+                </button>
+            </div>
+            <div class="landing-features">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"></div>
+                    <h3>Buscador Inteligente</h3>
+                    <p>Busca entre 13,000+ cartas por nombre, arquetipo o tipo</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"></div>
+                    <h3>Análisis de Sinergia</h3>
+                    <p>Evalúa la calidad y coherencia de tu mazo en tiempo real</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"></div>
+                    <h3>Duelo vs IA</h3>
+                    <p>Prueba tu mazo contra oponentes generados aleatoriamente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DECK BUILDER SCREEN ===== -->
+    <section id="screen-builder" class="screen">
+        <nav class="top-bar glass-card">
+            <button id="btn-back-home" class="btn btn-icon-only" title="Volver al inicio">
+                ← Inicio
+            </button>
+            <h2 class="top-bar-title">Armador de Mazos</h2>
+            <div class="top-bar-actions">
+                <button id="btn-clear-deck" class="btn btn-danger-subtle" title="Limpiar mazo">
+                    Limpiar
+                </button>
+                <button id="btn-fight" class="btn btn-primary btn-glow" disabled title="Necesitas al menos 40 cartas en el Main Deck">
+                    PROBAR MAZO
+                </button>
+            </div>
+        </nav>
+
+        <div class="builder-layout">
+            <!-- LEFT: Search Panel -->
+            <aside class="search-panel glass-card">
+                <div class="search-header">
+                    <h3>Buscar Cartas</h3>
+                    <input type="text" id="search-input" class="input-field" placeholder="Nombre de la carta..." autocomplete="off">
+                    <div class="search-filters">
+                        <select id="filter-type" class="input-field">
+                            <option value="">Todos los tipos</option>
+                            <option value="Normal Monster">Monstruo Normal</option>
+                            <option value="Effect Monster">Monstruo de Efecto</option>
+                            <option value="Fusion Monster">Monstruo de Fusión</option>
+                            <option value="Synchro Monster">Monstruo de Sincronía</option>
+                            <option value="XYZ Monster">Monstruo Xyz</option>
+                            <option value="Link Monster">Monstruo de Enlace</option>
+                            <option value="Pendulum Effect Monster">Monstruo Péndulo</option>
+                            <option value="Spell Card">Carta Mágica</option>
+                            <option value="Trap Card">Carta Trampa</option>
+                        </select>
+                        <select id="filter-archetype" class="input-field">
+                            <option value="">Todos los arquetipos</option>
+                        </select>
+                    </div>
+                    <div class="search-filters" style="margin-top: 8px;">
+                        <select id="filter-sort" class="input-field">
+                            <option value="">Sin Orden</option>
+                            <option value="atk">Poder (ATK)</option>
+                            <option value="def">Defensa (DEF)</option>
+                            <option value="level">Nivel/Rango</option>
+                        </select>
+                        <button id="btn-show-all" class="btn btn-secondary" style="padding: 8px; font-size: 0.9rem; flex: 1;">TODOS</button>
+                    </div>
+                </div>
+                <div class="search-section" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <button id="btn-open-ai" class="btn btn-primary btn-glow" style="width: 100%; background: linear-gradient(135deg, #10b981, #059669);">Generar con IA (Groq)</button>
+                </div>
+                <div id="search-results" class="search-results">
+                    <div class="search-placeholder">
+                        <p>Escribe el nombre de una carta para buscar</p>
+                    </div>
+                </div>
+                <div id="search-loading" class="search-loading hidden">
+                    <div class="spinner"></div>
+                    <p>Buscando cartas...</p>
+                </div>
+            </aside>
+
+            <!-- CENTER: Deck Zone -->
+            <main class="deck-zone">
+                <div class="deck-section">
+                    <div class="deck-section-header">
+                        <h3>Main Deck</h3>
+                        <span id="main-deck-count" class="deck-counter">0 / 40-60</span>
+                    </div>
+                    <div id="main-deck-grid" class="deck-grid" data-zone="main">
+                        <div class="deck-grid-empty">
+                            <p>Busca cartas a la izquierda y haz clic para agregarlas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="deck-section">
+                    <div class="deck-section-header">
+                        <h3>Extra Deck</h3>
+                        <span id="extra-deck-count" class="deck-counter">0 / 15</span>
+                    </div>
+                    <div id="extra-deck-grid" class="deck-grid deck-grid-small" data-zone="extra">
+                    </div>
+                </div>
+                <div class="deck-section">
+                    <div class="deck-section-header">
+                        <h3>Side Deck</h3>
+                        <span id="side-deck-count" class="deck-counter">0 / 15</span>
+                    </div>
+                    <div id="side-deck-grid" class="deck-grid deck-grid-small" data-zone="side">
+                    </div>
+                </div>
+            </main>
+
+            <!-- RIGHT: Synergy Panel -->
+            <aside class="synergy-panel glass-card">
+                <h3>Análisis de Sinergia</h3>
+                <div id="synergy-content">
+                    <div class="synergy-placeholder">
+                        <p>Agrega cartas a tu mazo para ver el análisis</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Card Detail Modal -->
+        <div id="card-detail-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content glass-card">
+                <button class="modal-close" id="modal-close-btn">✕</button>
+                <div class="card-detail-layout">
+                    <div class="card-detail-image">
+                        <img id="detail-card-img" src="" alt="Card Image">
+                    </div>
+                    <div class="card-detail-info">
+                        <h2 id="detail-card-name"></h2>
+                        <div class="card-detail-badges">
+                            <span id="detail-card-type" class="badge"></span>
+                            <span id="detail-card-attribute" class="badge"></span>
+                            <span id="detail-card-race" class="badge"></span>
+                        </div>
+                        <div id="detail-card-stats" class="card-stats-row"></div>
+                        <p id="detail-card-desc" class="card-description"></p>
+                        <div id="detail-card-archetype" class="card-archetype-info"></div>
+                        <div class="card-detail-actions">
+                            <button id="detail-add-main" class="btn btn-primary">+ Main Deck</button>
+                            <button id="detail-add-extra" class="btn btn-secondary">+ Extra Deck</button>
+                            <button id="detail-add-side" class="btn btn-secondary">+ Side Deck</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DUEL SCREEN ===== -->
+    <section id="screen-duel" class="screen">
+        <div class="duel-layout">
+            <!-- Duel HUD -->
+            <div class="duel-hud glass-card">
+                <div class="hud-player hud-opponent">
+                    <span class="hud-label">IA Oponente</span>
+                    <div class="hud-lp">
+                        <span class="lp-icon"></span>
+                        <span id="opponent-lp" class="lp-value">8000</span>
+                    </div>
+                    <span id="opponent-deck-info" class="hud-deck-count">Deck: 40</span>
+                </div>
+                <div class="hud-center">
+                    <span id="turn-counter" class="turn-display">Turno 1</span>
+                    <span id="phase-display" class="phase-display">Draw Phase</span>
+                    <span id="turn-player-display" class="turn-player">Tu turno</span>
+                </div>
+                <div class="hud-player hud-self">
+                    <span class="hud-label">Tú</span>
+                    <div class="hud-lp">
+                        <span class="lp-icon"></span>
+                        <span id="player-lp" class="lp-value">8000</span>
+                    </div>
+                    <span id="player-deck-info" class="hud-deck-count">Deck: 40</span>
+                </div>
+            </div>
+
+            <!-- Duel Field -->
+            <div class="duel-field">
+                <!-- Opponent Field -->
+                <div class="field-half field-opponent">
+                    <div class="field-row monster-row">
+                        <div class="field-slot" data-slot="opp-m1"></div>
+                        <div class="field-slot" data-slot="opp-m2"></div>
+                        <div class="field-slot" data-slot="opp-m3"></div>
+                        <div class="field-slot" data-slot="opp-m4"></div>
+                        <div class="field-slot" data-slot="opp-m5"></div>
+                    </div>
+                    <div class="field-row spell-row">
+                        <div class="field-slot" data-slot="opp-st1"></div>
+                        <div class="field-slot" data-slot="opp-st2"></div>
+                        <div class="field-slot" data-slot="opp-st3"></div>
+                        <div class="field-slot" data-slot="opp-st4"></div>
+                        <div class="field-slot" data-slot="opp-st5"></div>
+                    </div>
+                    <div class="field-sides">
+                        <div class="field-slot field-slot-side" data-slot="opp-field" title="Field Zone"></div>
+                        <div class="field-slot field-slot-side" data-slot="opp-gy" title="Graveyard">GY</div>
+                        <div class="field-slot field-slot-side" data-slot="opp-deck" title="Deck">
+                            <div class="deck-pile"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="field-separator"></div>
+
+                <!-- Player Field -->
+                <div class="field-half field-player">
+                    <div class="field-row spell-row">
+                        <div class="field-slot" data-slot="pl-st1"></div>
+                        <div class="field-slot" data-slot="pl-st2"></div>
+                        <div class="field-slot" data-slot="pl-st3"></div>
+                        <div class="field-slot" data-slot="pl-st4"></div>
+                        <div class="field-slot" data-slot="pl-st5"></div>
+                    </div>
+                    <div class="field-row monster-row">
+                        <div class="field-slot" data-slot="pl-m1"></div>
+                        <div class="field-slot" data-slot="pl-m2"></div>
+                        <div class="field-slot" data-slot="pl-m3"></div>
+                        <div class="field-slot" data-slot="pl-m4"></div>
+                        <div class="field-slot" data-slot="pl-m5"></div>
+                    </div>
+                    <div class="field-sides">
+                        <div class="field-slot field-slot-side" data-slot="pl-field" title="Field Zone"></div>
+                        <div class="field-slot field-slot-side" data-slot="pl-gy" title="Graveyard">GY</div>
+                        <div class="field-slot field-slot-side" data-slot="pl-deck" title="Deck">
+                            <div class="deck-pile"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Hand -->
+            <div class="hand-area">
+                <div id="player-hand" class="hand-cards"></div>
+            </div>
+
+            <!-- Duel Actions -->
+            <div class="duel-actions glass-card">
+                <button id="btn-duel-summon" class="btn btn-primary" disabled>Invocar</button>
+                <button id="btn-duel-set" class="btn btn-secondary" disabled>Colocar</button>
+                <button id="btn-duel-attack" class="btn btn-danger" disabled>Atacar</button>
+                <button id="btn-duel-activate" class="btn btn-accent" disabled>Activar</button>
+                <button id="btn-duel-next-phase" class="btn btn-secondary">Siguiente Fase →</button>
+                <button id="btn-duel-end-turn" class="btn btn-secondary">Terminar Turno</button>
+            </div>
+
+            <!-- Battle Log -->
+            <aside class="battle-log glass-card">
+                <h3>Registro de Batalla</h3>
+                <div id="battle-log-content" class="battle-log-entries">
+                    <div class="log-entry log-system">Preparando el duelo...</div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Duel Result Modal -->
+        <div id="duel-result-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content glass-card result-modal">
+                <div id="result-icon" class="result-icon"></div>
+                <h2 id="result-title" class="result-title"></h2>
+                <p id="result-desc" class="result-desc"></p>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="stat-label">Tus LP</span>
+                        <span id="result-player-lp" class="stat-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">LP Oponente</span>
+                        <span id="result-opponent-lp" class="stat-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Turnos</span>
+                        <span id="result-turns" class="stat-value">0</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button id="btn-back-builder" class="btn btn-primary btn-glow">Mejorar Mazo</button>
+                    <button id="btn-rematch" class="btn btn-secondary">Revancha</button>
+                    <button id="btn-result-home" class="btn btn-secondary">Inicio</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- AI Generator Modal -->
+    <div id="ai-generator-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Generador de Mazos IA</h2>
+                <button id="ai-close-btn" class="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Describe el mazo que quieres:</label>
+                    <textarea id="ai-prompt-input" class="input-field" rows="4" placeholder="Ej: Hazme un mazo agresivo de Dragón Blanco de Ojos Azules con cartas magicas." style="width: 100%; resize: none;"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px; display: flex; gap: 15px;">
+                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" id="ai-include-spells" checked>
+                        <span>Incluir Magias</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" id="ai-include-traps" checked>
+                        <span>Incluir Trampas</span>
+                    </label>
+                </div>
+                <button id="btn-generate-ai" class="btn btn-primary btn-glow" style="width: 100%;">Generar Mazo</button>
+                <div id="ai-loading" class="hidden" style="margin-top: 15px; text-align: center; color: var(--accent-cyan);">
+                    <span class="spinner" style="width:20px;height:20px;vertical-align:middle;"></span> Consultando a Groq...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Report Modal -->
+    <div id="ai-report-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content" style="max-width: 550px;">
+            <div class="modal-header">
+                <h2>Reporte de Generacion IA</h2>
+                <button id="ai-report-close-btn" class="modal-close">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <div id="ai-report-summary" style="margin-bottom: 15px; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--accent-green);">
+                </div>
+                <div id="ai-report-omitted" class="hidden">
+                    <h3 style="margin-bottom: 10px; color: var(--accent-orange);">Cartas Omitidas</h3>
+                    <div id="ai-report-list" style="max-height: 300px; overflow-y: auto; font-size: 0.9rem;">
+                    </div>
+                </div>
+                <button id="ai-report-ok-btn" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/aiService.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/deckValidator.js"></script>
+    <script src="js/synergyEngine.js"></script>
+    <script src="js/deckBuilder.js"></script>
+    <script src="js/aiDeckGenerator.js"></script>
+    <script src="js/duelSimulator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
