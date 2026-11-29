@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Privado · Editor de Regalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06122e;
+  --card:#0d2152;
+  --card-2:#122b69;
+  --border:rgba(142,197,255,.22);
+  --sky:#8ec5ff;
+  --ice:#eaf4ff;
+  --gold:#ffd98a;
+  --royal:#2563eb;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --danger:#f87171;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  color:var(--ice);
+  background:radial-gradient(900px 480px at 15% -10%,#1e40af 0%,transparent 65%),linear-gradient(180deg,#091940 0%,#050e26 100%);
+  padding-bottom:64px;
+}
+header.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(6,18,46,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 20px;
+}
+.topbar-in{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand h1{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:24px;
+  margin:0;
+  color:#fff;
+}
+.badge{
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:99px;
+  background:rgba(52,211,153,.14);
+  color:var(--ok);
+  border:1px solid rgba(52,211,153,.35);
+}
+.badge.local{
+  background:rgba(251,191,36,.14);
+  color:var(--warn);
+  border-color:rgba(251,191,36,.35);
+}
+.actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+button, .btn{
+  font:inherit;
+  cursor:pointer;
+  border-radius:12px;
+  border:1px solid var(--border);
+  padding:9px 15px;
+  font-size:14px;
+  font-weight:600;
+  transition:transform .15s, background .2s, border-color .2s;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+button:active, .btn:active{transform:scale(.98)}
+.btn-primary{
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#fff;
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 6px 18px rgba(29,78,216,.35);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.btn-ghost{
+  background:rgba(255,255,255,.06);
+  color:var(--ice);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-danger{
+  background:rgba(248,113,113,.12);
+  color:#fecaca;
+  border-color:rgba(248,113,113,.3);
+}
+.btn-danger:hover{background:rgba(248,113,113,.22)}
+
+.wrap{
+  max-width:1040px;
+  margin:24px auto 0;
+  padding:0 18px;
+  display:grid;
+  gap:22px;
+}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 16px 36px rgba(2,8,28,.4);
+}
+.panel h2{
+  margin:0 0 16px;
+  font-size:18px;
+  color:var(--sky);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+label.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  font-weight:600;
+  color:#bfd7ff;
+}
+input[type="text"], input[type="url"], input[type="password"], textarea, select{
+  width:100%;
+  background:rgba(4,12,34,.65);
+  border:1px solid rgba(142,197,255,.28);
+  border-radius:12px;
+  padding:10px 12px;
+  color:#fff;
+  font:inherit;
+  font-size:14px;
+  transition:border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus, select:focus{
+  outline:none;
+  border-color:var(--sky);
+  box-shadow:0 0 0 3px rgba(142,197,255,.18);
+}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+
+.switch-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  background:rgba(4,12,34,.45);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-top:14px;
+}
+.switch-row span{font-size:14px;color:#dbeafe}
+.switch-row small{display:block;color:#93c5fd;font-size:12px;margin-top:2px}
+input[type="checkbox"]{
+  width:20px;
+  height:20px;
+  accent-color:#3b82f6;
+  cursor:pointer;
+}
+
+.notice{
+  background:rgba(255,217,138,.1);
+  border:1px solid rgba(255,217,138,.32);
+  color:#fef08a;
+  border-radius:14px;
+  padding:13px 16px;
+  font-size:13px;
+  line-height:1.55;
+}
+.notice code{
+  background:rgba(0,0,0,.35);
+  padding:2px 6px;
+  border-radius:6px;
+  color:#fff;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:18px;
+}
+.gift-card{
+  background:var(--card-2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+  transition:border-color .2s, transform .2s;
+}
+.gift-card:hover{border-color:rgba(142,197,255,.5)}
+.gift-card.special{
+  border-color:rgba(255,217,138,.55);
+  background:linear-gradient(165deg,#18347a 0%,#1d2f5e 100%);
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.day-pill{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:20px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.day-pill span{
+  font-family:'DM Sans',sans-serif;
+  font-style:normal;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  padding:3px 8px;
+  border-radius:99px;
+  background:rgba(255,217,138,.2);
+  color:var(--gold);
+}
+.row-inline{
+  display:grid;
+  grid-template-columns:74px 1fr;
+  gap:10px;
+}
+.emoji-input{
+  text-align:center;
+  font-size:22px !important;
+  padding:7px !important;
+}
+
+/* Upload de imagen */
+.img-box{
+  border:1px dashed rgba(142,197,255,.4);
+  border-radius:14px;
+  padding:12px;
+  background:rgba(4,12,34,.42);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.img-preview{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  background:#040c22;
+}
+.img-preview img{
+  display:block;
+  width:100%;
+  max-height:170px;
+  object-fit:cover;
+}
+.img-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.upload-label{
+  flex:1;
+  text-align:center;
+  justify-content:center;
+  background:rgba(59,130,246,.2);
+  border:1px solid rgba(96,165,250,.45);
+  color:#dbeafe;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.upload-label:hover{background:rgba(59,130,246,.32)}
+.upload-label input{display:none}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:100;
+  background:#10b981;
+  color:#042f2e;
+  font-weight:700;
+  padding:12px 18px;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  transform:translateY(120%);
+  opacity:0;
+  transition:transform .28s ease, opacity .28s ease;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Pantalla opcional de clave local */
+.lock-screen{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:rgba(5,14,38,.94);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.lock-box{
+  width:min(380px,100%);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.lock-box h2{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  margin:0;
+  font-size:28px;
+}
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+  <form class="lock-box" id="pinForm">
+    <div style="font-size:42px">🔐</div>
+    <h2>Acceso Privado</h2>
+    <p style="margin:0;font-size:14px;color:#bfd7ff">Ingresá tu PIN de administrador para editar los regalos en vivo.</p>
+    <input type="password" id="pinInput" placeholder="PIN (por defecto: 1234)" autocomplete="current-password" required>
+    <button type="submit" class="btn-primary" style="justify-content:center;padding:12px">Entrar al panel</button>
+    <small id="pinError" style="color:#fca5a5;display:none">PIN incorrecto. Probá de nuevo.</small>
+  </form>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>Editor de Adviento</h1>
+      <span class="badge local" id="syncBadge">Modo local (este navegador)</span>
+    </div>
+    <div class="actions">
+      <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost">Ver vista de ella ↗</a>
+      <button type="button" class="btn btn-primary" id="saveNowBtn">💾 Guardar y publicar ahora</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice" id="firebaseNotice">
+    <strong>💡 Sincronización en vivo entre dispositivos:</strong> Cada cambio que hagas aquí se guarda automáticamente al instante. Si subís los archivos a un hosting (Netlify, Vercel, GitHub Pages) y pegás tus datos de Firebase en <code>firebase-config.js</code>, cuando edites un regalo o subas una foto desde tu compu se actualizará en vivo en el celular de ella sin que tenga que recargar.
+  </div>
+
+  <section class="panel">
+    <h2>
+      <span>⚙️ Configuración General</span>
+      <span style="font-size:12px;font-weight:500;color:#93c5fd" id="lastSavedText">Listo para editar</span>
+    </h2>
+    <div class="grid-2">
+      <label class="field">
+        Nombre o apodo de ella
+        <input type="text" id="cfgPara" placeholder="Ej: mi amor, Cami...">
+      </label>
+      <label class="field">
+        Subtítulo superior
+        <input type="text" id="cfgSub" placeholder="Calendario de adviento · 25 regalos">
+      </label>
+    </div>
+    <div style="margin-top:14px">
+      <label class="field">
+        Dedicatoria principal
+        <textarea id="cfgIntro" rows="2"></textarea>
+      </label>
+    </div>
+    <div class="switch-row">
+      <div>
+        <span>Bloquear días futuros de diciembre</span>
+        <small>Si está activo, solo podrá abrir hasta el día actual de diciembre.</small>
+      </div>
+      <input type="checkbox" id="cfgLock">
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <label class="field">
+        Cambiar PIN de este panel
+        <input type="text" id="cfgPin" placeholder="1234">
+      </label>
+      <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost" id="exportBtn">⬇️ Exportar respaldo (.json)</button>
+        <label class="btn btn-ghost" style="margin:0;cursor:pointer">
+          ⬆️ Importar respaldo
+          <input type="file" id="importInput" accept="application/json" style="display:none">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>
+      <span>🎁 Los 25 Regalos (Edición en vivo)</span>
+      <span style="font-size:13px;color:#93c5fd">25 días</span>
+    </h2>
+    <div class="cards" id="cardsContainer"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast">✓ Cambios publicados en vivo</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+const DEFAULT_DATA = {
+  para: "mi amor",
+  subtitulo: "Calendario de adviento · 25 regalos",
+  intro: "Cada día de diciembre hay un regalo esperándote. Algunos son virtuales y otros te los doy en persona. Con amor, tu novio.",
+  bloquearDiasFuturos: false,
+  regalos: [
+    {tipo:"virtual",emoji:"💌",titulo:"Una cartita",texto:"Hace 3 meses que mis días son mejores. Gracias por ser vos. Este es el primero de muchos regalitos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍫",titulo:"Chocolate",texto:"Hoy te toca un chocolate de los que más te gustan. Reclamalo con un abrazo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎶",titulo:"Nuestra playlist",texto:"Armé una lista con las canciones que me hacen pensar en vos. Escuchala con auriculares.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎬",titulo:"Vale por una peli",texto:"Vos elegís la peli, yo pongo los pochoclos y el sillón. Canjeable cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧦",titulo:"Medias navideñas",texto:"Unas medias calentitas, aunque haga calor. Son para estrenar en Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍦",titulo:"Vale por un helado",texto:"Un helado del gusto que quieras, en la heladería que elijas. Hoy invito yo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"📸",titulo:"Mi foto favorita",texto:"Esta es la foto nuestra que más me gusta, y te cuento por qué cuando nos veamos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🕯️",titulo:"Velita aromática",texto:"Para que armes tu rinconcito de relax. La probamos juntos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💆",titulo:"Vale por un masaje",texto:"20 minutos de masaje, con la música que quieras. Sin apuro.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🌷",titulo:"Una flor",texto:"Una flor para vos, porque sí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍝",titulo:"Cena hecha por mí",texto:"Cocino yo lo que me pidas. Lo prometo: no me quemo (mucho).",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎤",titulo:"Canción dedicada",texto:"Esta canción habla de nosotros. Dale play y fijate qué parte te hace acordar a algo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"📔",titulo:"Mini álbum",texto:"Unas fotos nuestras impresas para que las tengas siempre cerca.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌅",titulo:"Atardecer con mate",texto:"Vale por un atardecer en la Costanera, con mate y facturas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧸",titulo:"Un peluchito",texto:"Para que te acompañe cuando yo no esté. Se llama como vos quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🔮",titulo:"Predicciones 2027",texto:"Tres cosas que sé que vamos a hacer juntos el año que viene. Guardalas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🛋️",titulo:"Día de pijama",texto:"Vale por un día entero de pijama, series y cero obligaciones.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍪",titulo:"Galletitas caseras",texto:"Las hago yo, así que si salen raras, igual las comés con una sonrisa.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💙",titulo:"20 razones",texto:"Veinte razones por las que te quiero. Escribí las tuyas abajo y me las mostrás.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🚗",titulo:"Escapada de un día",texto:"Elegí un lugar cerca de la ciudad y nos vamos un día, solos nosotros.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"✨",titulo:"Algo azul",texto:"Un detalle azul, como vos. Es para que lo uses y pienses en mí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎞️",titulo:"Video sorpresa",texto:"Un videito corto con momentos nuestros. Preparate para emocionarte.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌟",titulo:"Vale por un deseo",texto:"Un deseo a tu elección, dentro de lo razonable. Canjealo cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎄",titulo:"Regalo de Nochebuena",texto:"Se abre juntos, antes de la cena. Es el primero de nuestra primera Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎁",titulo:"Regalo de Navidad",texto:"Feliz Navidad, mi amor. Este es el regalo grande, y no es nada comparado con lo que sos para mí.",link:"",imagen:"",pieFoto:""}
+  ]
+};
+
+const STORAGE_DATA_KEY = 'adviento-azul-data-v2';
+const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
+
+let appData = structuredClone(DEFAULT_DATA);
+let dbRef = null;
+let saveTimer = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || 'null');
+  if (saved && Array.isArray(saved.regalos)) appData = saved;
+} catch(e) {}
+
+// PIN de acceso al panel separado
+const getPin = () => localStorage.getItem(STORAGE_PIN_KEY) || '1234';
+const lockScreen = document.getElementById('lockScreen');
+if (sessionStorage.getItem('adviento-admin-unlocked') === '1') {
+  lockScreen.style.display = 'none';
+}
+document.getElementById('pinForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = document.getElementById('pinInput').value.trim();
+  if (val === getPin()) {
+    sessionStorage.setItem('adviento-admin-unlocked', '1');
+    lockScreen.style.display = 'none';
+  } else {
+    document.getElementById('pinError').style.display = 'block';
+  }
+});
+
+// Conectar Firebase si está configurado
+if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIREBASE_CONFIG.databaseURL.includes('TU_PROYECTO')) {
+  try {
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    dbRef = firebase.database().ref('calendario_adviento');
+    const badge = document.getElementById('syncBadge');
+    badge.textContent = '● En vivo en la nube (Firebase)';
+    badge.classList.remove('local');
+    document.getElementById('firebaseNotice').style.display = 'none';
+
+    dbRef.once('value').then((snap) => {
+      const val = snap.val();
+      if (val && Array.isArray(val.regalos)) {
+        appData = val;
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+        hydrateForm();
+        renderCards();
+      } else {
+        dbRef.set(appData);
+      }
+    });
+  } catch (err) {
+    console.warn('Error Firebase:', err);
+  }
+}
+
+function showToast(msg = '✓ Cambios publicados en vivo') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function persistData(immediate = false) {
+  const run = () => {
+    try {
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+    } catch (e) {
+      alert('El almacenamiento local está lleno (probá usar imágenes más livianas).');
+    }
+    if (dbRef) {
+      dbRef.set(appData).then(() => {
+        document.getElementById('lastSavedText').textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      });
+    } else {
+      document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    if (immediate) showToast();
+  };
+
+  clearTimeout(saveTimer);
+  if (immediate) run();
+  else saveTimer = setTimeout(run, 350);
+}
+
+// Optimización automática de imagen subida para carga rápida y compatibilidad total
+function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round(h * (maxWidth / w));
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function hydrateForm() {
+  document.getElementById('cfgPara').value = appData.para || '';
+  document.getElementById('cfgSub').value = appData.subtitulo || '';
+  document.getElementById('cfgIntro').value = appData.intro || '';
+  document.getElementById('cfgLock').checked = !!appData.bloquearDiasFuturos;
+  document.getElementById('cfgPin').value = getPin();
+}
+
+document.getElementById('cfgPara').addEventListener('input', e => { appData.para = e.target.value; persistData(); });
+document.getElementById('cfgSub').addEventListener('input', e => { appData.subtitulo = e.target.value; persistData(); });
+document.getElementById('cfgIntro').addEventListener('input', e => { appData.intro = e.target.value; persistData(); });
+document.getElementById('cfgLock').addEventListener('change', e => { appData.bloquearDiasFuturos = e.target.checked; persistData(true); });
+document.getElementById('cfgPin').addEventListener('change', e => {
+  const v = e.target.value.trim();
+  if (v) {
+    localStorage.setItem(STORAGE_PIN_KEY, v);
+    showToast('✓ PIN actualizado');
+  }
+});
+document.getElementById('saveNowBtn').addEventListener('click', () => persistData(true));
+
+// Exportar / Importar respaldo
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'respaldo-calendario-adviento.json';
+  a.click();
+});
+document.getElementById('importInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && Array.isArray(parsed.regalos)) {
+        appData = parsed;
+        hydrateForm();
+        renderCards();
+        persistData(true);
+      } else {
+        alert('El archivo no tiene el formato correcto.');
+      }
+    } catch (err) {
+      alert('No se pudo leer el archivo JSON.');
+    }
+  };
+  reader.readAsText(file);
+});
+
+function renderCards() {
+  const container = document.getElementById('cardsContainer');
+  container.innerHTML = '';
+
+  appData.regalos.forEach((r, i) => {
+    const card = document.createElement('article');
+    card.className = 'gift-card' + (i >= 23 ? ' special' : '');
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="day-pill">
+          Día ${i + 1}
+          ${i === 23 ? '<span>Nochebuena</span>' : ''}
+          ${i === 24 ? '<span>Navidad</span>' : ''}
+        </div>
+        <select data-field="tipo" style="width:auto;padding:6px 10px;font-size:12px">
+          <option value="virtual" ${r.tipo === 'virtual' ? 'selected' : ''}>✨ Virtual</option>
+          <option value="fisico" ${r.tipo === 'fisico' ? 'selected' : ''}>🎁 En persona</option>
+        </select>
+      </div>
+
+      <div class="row-inline">
+        <label class="field">
+          Emoji
+          <input type="text" class="emoji-input" data-field="emoji" value="${escapeHtml(r.emoji || '')}" maxlength="4">
+        </label>
+        <label class="field">
+          Título del regalo
+          <input type="text" data-field="titulo" value="${escapeHtml(r.titulo || '')}">
+        </label>
+      </div>
+
+      <label class="field">
+        Mensaje / dedicatoria
+        <textarea data-field="texto">${escapeHtml(r.texto || '')}</textarea>
+      </label>
+
+      <label class="field">
+        Enlace opcional (Spotify, YouTube, Drive, etc.)
+        <input type="url" data-field="link" placeholder="https://..." value="${escapeHtml(r.link || '')}">
+      </label>
+
+      <div class="img-box">
+        <div class="img-preview" ${r.imagen ? '' : 'hidden'}>
+          <img src="${r.imagen || ''}" alt="Vista previa día ${i + 1}">
+        </div>
+        <div class="img-actions">
+          <label class="upload-label">
+            📷 ${r.imagen ? 'Cambiar foto' : 'Subir foto'}
+            <input type="file" accept="image/*" class="file-input">
+          </label>
+          <button type="button" class="btn-danger remove-img-btn" ${r.imagen ? '' : 'hidden'}>Quitar</button>
+        </div>
+        <input type="text" data-field="pieFoto" placeholder="Texto escrito en el marco Polaroid (opcional)" value="${escapeHtml(r.pieFoto || '')}" ${r.imagen ? '' : 'hidden'}>
+      </div>
+    `;
+
+    card.querySelectorAll('[data-field]').forEach(el => {
+      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evt, (e) => {
+        const field = e.target.getAttribute('data-field');
+        appData.regalos[i][field] = e.target.value;
+        persistData(el.tagName === 'SELECT');
+      });
+    });
+
+    const fileInput = card.querySelector('.file-input');
+    const previewDiv = card.querySelector('.img-preview');
+    const previewImg = previewDiv.querySelector('img');
+    const removeBtn = card.querySelector('.remove-img-btn');
+    const pieInput = card.querySelector('[data-field="pieFoto"]');
+    const uploadLabel = card.querySelector('.upload-label');
+
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file);
+        appData.regalos[i].imagen = dataUrl;
+        previewImg.src = dataUrl;
+        previewDiv.hidden = false;
+        removeBtn.hidden = false;
+        pieInput.hidden = false;
+        uploadLabel.childNodes[0].textContent = '📷 Cambiar foto ';
+        persistData(true);
+      } catch (err) {
+        alert('No se pudo procesar la imagen.');
+      }
+    });
+
+    removeBtn.addEventListener('click', () => {
+      appData.regalos[i].imagen = '';
+      appData.regalos[i].pieFoto = '';
+      previewImg.src = '';
+      previewDiv.hidden = true;
+      removeBtn.hidden = true;
+      pieInput.hidden = true;
+      pieInput.value = '';
+      uploadLabel.childNodes[0].textContent = '📷 Subir foto ';
+      persistData(true);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+hydrateForm();
+renderCards();
+</script>
+</body>
+</html>
