@@ -1,395 +1,1408 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Armador de Mazos Inteligente de Yu-Gi-Oh! - Construye tu mazo, prueba contra la IA y domina el juego.">
-    <title>Yu-Gi-Oh! Deck Master — Armador de Mazos Inteligente</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de adviento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#081a44;
+  --royal:#1d4ed8;
+  --sky:#8ec5ff;
+  --ice:#eaf4ff;
+  --gold:#ffd98a;
+  --ink:#0d2257;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ice);
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(760px 440px at 50% -5%,#3b7bff 0%,transparent 70%),
+    radial-gradient(500px 320px at 90% 90%,rgba(29,78,216,.35) 0%,transparent 70%),
+    linear-gradient(180deg,#0f2f7a 0%,#081a44 55%,#050f2b 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+main{
+  position:relative;
+  z-index:1;
+  max-width:920px;
+  margin:0 auto;
+  padding:40px 18px 72px;
+}
+header{
+  text-align:center;
+  margin-bottom:38px;
+}
+.sub{
+  margin:0 0 8px;
+  color:var(--sky);
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(46px,10.5vw,86px);
+  line-height:1;
+  margin:0 0 16px;
+  color:#fff;
+  text-shadow:0 4px 40px rgba(142,197,255,.55);
+}
+.msg{
+  margin:0 auto;
+  max-width:46ch;
+  line-height:1.65;
+  color:#cfe0ff;
+  font-size:16px;
+}
+.bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:24px;
+  font-size:14px;
+  color:#c7dcff;
+}
+.prog{
+  width:200px;
+  height:8px;
+  background:rgba(255,255,255,.14);
+  border-radius:99px;
+  overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+}
+.prog i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--sky),#fff,var(--gold));
+  border-radius:99px;
+  transition:width .55s cubic-bezier(.22,1,.36,1);
+}
+button{font:inherit;cursor:pointer}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(108px,1fr));
+  gap:24px 18px;
+  padding-top:14px;
+}
+@media (min-width:640px){
+  .grid{
+    grid-template-columns:repeat(5,1fr);
+    gap:26px 20px;
+  }
+}
+.door{
+  position:relative;
+  aspect-ratio:1;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(145deg,#4b86ff,#1a3fb0);
+  box-shadow:0 12px 24px rgba(2,10,40,.48),inset 0 2px 0 rgba(255,255,255,.32);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink);
+}
+.door::before,.door::after{
+  content:"";
+  position:absolute;
+  background:linear-gradient(90deg,#cfe3ff,#fff,#cfe3ff);
+  transition:opacity .35s;
+}
+.door::before{left:44%;width:12%;top:0;bottom:0}
+.door::after{top:44%;height:12%;left:0;right:0;background:linear-gradient(180deg,#cfe3ff,#fff,#cfe3ff)}
+.bow{
+  position:absolute;
+  top:-8px;
+  left:50%;
+  z-index:2;
+  transition:opacity .35s;
+}
+.bow::before,.bow::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  width:24px;
+  height:17px;
+  border:5px solid #fff;
+  border-radius:50%;
+}
+.bow::before{left:-23px;transform:rotate(-22deg)}
+.bow::after{left:-1px;transform:rotate(22deg)}
+.door:hover{
+  transform:translateY(-6px) rotate(-1.5deg);
+  box-shadow:0 16px 30px rgba(2,10,40,.6),inset 0 2px 0 rgba(255,255,255,.45);
+}
+.door:active{transform:scale(.97)}
+.door b{
+  position:relative;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--ice);
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:22px;
+  box-shadow:0 3px 10px rgba(2,10,40,.42);
+}
+.door.open{
+  background:linear-gradient(160deg,#f5faff,#c5dfff);
+  box-shadow:0 0 24px rgba(142,197,255,.48);
+}
+.door.open::before,.door.open::after,.door.open .bow{opacity:0}
+.door.open b{
+  width:auto;
+  height:auto;
+  background:none;
+  box-shadow:none;
+  position:absolute;
+  top:8px;
+  left:11px;
+  font-size:15px;
+  color:#355ec7;
+}
+.door.open i{
+  font-style:normal;
+  font-size:40px;
+  position:relative;
+  z-index:3;
+  filter:drop-shadow(0 3px 6px rgba(13,34,87,.16));
+}
+.door.has-photo::after{
+  display:none;
+}
+.door.open .photo-dot{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#2563eb;
+  border:2px solid #fff;
+  z-index:4;
+}
+.door.today{
+  animation:glow 2.2s ease-in-out infinite;
+}
+@keyframes glow{
+  50%{box-shadow:0 0 0 4px rgba(255,217,138,.8),0 0 36px 8px rgba(255,217,138,.52)}
+}
+.door.big{
+  grid-column:span 2;
+  aspect-ratio:auto;
+  min-height:152px;
+  background:linear-gradient(145deg,#ffe7a8,#e0aa3d);
+}
+.door.big::before,.door.big::after{background:linear-gradient(90deg,#2f63e0,#5b8dff,#2f63e0)}
+.door.big::after{background:linear-gradient(180deg,#2f63e0,#5b8dff,#2f63e0)}
+.door.big .bow::before,.door.big .bow::after{border-color:#2f63e0}
+.door.big.open{background:linear-gradient(160deg,#fff6d6,#ffd98a)}
+
+.door:focus-visible,.ghost:focus-visible,.x:focus-visible,.go:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.ghost{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(142,197,255,.45);
+  color:var(--sky);
+  border-radius:99px;
+  padding:6px 16px;
+  font-size:13px;
+  transition:background .2s,color .2s;
+}
+.ghost:hover{
+  background:rgba(142,197,255,.15);
+  color:#fff;
+}
+
+/* Modal regalo */
+dialog{
+  border:none;
+  border-radius:28px;
+  padding:0;
+  width:min(440px,92vw);
+  max-height:90vh;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#ffffff 0%,#e5f0ff 100%);
+  color:var(--ink);
+  box-shadow:0 32px 84px rgba(0,0,0,.62);
+}
+dialog::backdrop{
+  background:rgba(3,10,35,.8);
+  backdrop-filter:blur(5px);
+}
+.in{
+  padding:36px 26px 30px;
+  text-align:center;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.x{
+  position:absolute;
+  top:12px;
+  right:16px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:none;
+  background:rgba(13,34,87,.06);
+  font-size:24px;
+  line-height:1;
+  color:#3859a8;
+  display:grid;
+  place-items:center;
+  transition:background .2s;
+}
+.x:hover{background:rgba(13,34,87,.14)}
+.em{font-size:62px;line-height:1}
+.chip{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+  padding:5px 14px;
+  border-radius:99px;
+  background:#d6e6ff;
+  color:#1d4ed8;
+}
+.chip.f{background:#ffeab8;color:#7a5200}
+.in h2{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:30px;
+  margin:2px 0 0;
+  line-height:1.15;
+  color:#081a44;
+}
+.in p{
+  margin:0;
+  line-height:1.65;
+  font-size:16px;
+  max-width:35ch;
+  color:#1c3570;
+  white-space:pre-line;
+}
+
+/* Marco Polaroid */
+.polaroid{
+  background:#fff;
+  padding:10px 10px 26px;
+  border-radius:6px;
+  box-shadow:0 10px 26px rgba(8,26,68,.18),0 2px 6px rgba(0,0,0,.08);
+  transform:rotate(-1.5deg);
+  margin:6px 0 4px;
+  max-width:100%;
+  transition:transform .25s ease;
+}
+.polaroid:hover{transform:rotate(0deg) scale(1.02)}
+.polaroid img{
+  display:block;
+  width:100%;
+  max-height:270px;
+  object-fit:cover;
+  border-radius:3px;
+}
+.polaroid span{
+  display:block;
+  margin-top:8px;
+  font-family:'Caveat',cursive;
+  font-size:20px;
+  color:#2b4480;
+}
+
+.go{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:15px;
+  padding:12px 24px;
+  border-radius:99px;
+  box-shadow:0 8px 20px rgba(29,78,216,.32);
+  transition:transform .2s,box-shadow .2s;
+}
+.go:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,78,216,.42);
+}
+
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i,.cf i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite;color:#fff}
+@keyframes fall{to{transform:translateY(112vh) rotate(200deg)}}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.cf i{width:9px;height:14px;border-radius:2px;animation-iteration-count:1;animation-fill-mode:forwards}
+
+@media (prefers-reduced-motion:reduce){
+  .snow,.cf{display:none}
+  .door,.door.today{animation:none;transition:none}
+}
+</style>
 </head>
 <body>
-    <!-- ===== LANDING SCREEN ===== -->
-    <section id="screen-landing" class="screen active">
-        <div class="particle-bg" id="particles"></div>
-        <div class="landing-content">
-            <div class="logo-wrapper">
-                <div class="logo-glow"></div>
-                <h1 class="logo-title">
-                    <span class="logo-yu">YU-GI-OH!</span>
-                    <span class="logo-deck">DECK MASTER</span>
-                </h1>
-                <p class="logo-subtitle">Armador de Mazos Inteligente</p>
-            </div>
-            <div class="landing-actions">
-                <button id="btn-start-builder" class="btn btn-primary btn-glow">
-                    <span class="btn-icon"></span> ARMAR MI MAZO
-                </button>
-                <button id="btn-quick-duel" class="btn btn-secondary">
-                    <span class="btn-icon"></span> DUELO RÁPIDO
-                </button>
-            </div>
-            <div class="landing-features">
-                <div class="feature-card glass-card">
-                    <div class="feature-icon"></div>
-                    <h3>Buscador Inteligente</h3>
-                    <p>Busca entre 13,000+ cartas por nombre, arquetipo o tipo</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon"></div>
-                    <h3>Análisis de Sinergia</h3>
-                    <p>Evalúa la calidad y coherencia de tu mazo en tiempo real</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon"></div>
-                    <h3>Duelo vs IA</h3>
-                    <p>Prueba tu mazo contra oponentes generados aleatoriamente</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="cf" id="cf" aria-hidden="true"></div>
 
-    <!-- ===== DECK BUILDER SCREEN ===== -->
-    <section id="screen-builder" class="screen">
-        <nav class="top-bar glass-card">
-            <button id="btn-back-home" class="btn btn-icon-only" title="Volver al inicio">
-                ← Inicio
-            </button>
-            <h2 class="top-bar-title">Armador de Mazos</h2>
-            <div class="top-bar-actions">
-                <button id="btn-clear-deck" class="btn btn-danger-subtle" title="Limpiar mazo">
-                    Limpiar
-                </button>
-                <button id="btn-fight" class="btn btn-primary btn-glow" disabled title="Necesitas al menos 40 cartas en el Main Deck">
-                    PROBAR MAZO
-                </button>
-            </div>
-        </nav>
-
-        <div class="builder-layout">
-            <!-- LEFT: Search Panel -->
-            <aside class="search-panel glass-card">
-                <div class="search-header">
-                    <h3>Buscar Cartas</h3>
-                    <input type="text" id="search-input" class="input-field" placeholder="Nombre de la carta..." autocomplete="off">
-                    <div class="search-filters">
-                        <select id="filter-type" class="input-field">
-                            <option value="">Todos los tipos</option>
-                            <option value="Normal Monster">Monstruo Normal</option>
-                            <option value="Effect Monster">Monstruo de Efecto</option>
-                            <option value="Fusion Monster">Monstruo de Fusión</option>
-                            <option value="Synchro Monster">Monstruo de Sincronía</option>
-                            <option value="XYZ Monster">Monstruo Xyz</option>
-                            <option value="Link Monster">Monstruo de Enlace</option>
-                            <option value="Pendulum Effect Monster">Monstruo Péndulo</option>
-                            <option value="Spell Card">Carta Mágica</option>
-                            <option value="Trap Card">Carta Trampa</option>
-                        </select>
-                        <select id="filter-archetype" class="input-field">
-                            <option value="">Todos los arquetipos</option>
-                        </select>
-                    </div>
-                    <div class="search-filters" style="margin-top: 8px;">
-                        <select id="filter-sort" class="input-field">
-                            <option value="">Sin Orden</option>
-                            <option value="atk">Poder (ATK)</option>
-                            <option value="def">Defensa (DEF)</option>
-                            <option value="level">Nivel/Rango</option>
-                        </select>
-                        <button id="btn-show-all" class="btn btn-secondary" style="padding: 8px; font-size: 0.9rem; flex: 1;">TODOS</button>
-                    </div>
-                </div>
-                <div class="search-section" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
-                    <button id="btn-open-ai" class="btn btn-primary btn-glow" style="width: 100%; background: linear-gradient(135deg, #10b981, #059669);">Generar con IA (Groq)</button>
-                </div>
-                <div id="search-results" class="search-results">
-                    <div class="search-placeholder">
-                        <p>Escribe el nombre de una carta para buscar</p>
-                    </div>
-                </div>
-                <div id="search-loading" class="search-loading hidden">
-                    <div class="spinner"></div>
-                    <p>Buscando cartas...</p>
-                </div>
-            </aside>
-
-            <!-- CENTER: Deck Zone -->
-            <main class="deck-zone">
-                <div class="deck-section">
-                    <div class="deck-section-header">
-                        <h3>Main Deck</h3>
-                        <span id="main-deck-count" class="deck-counter">0 / 40-60</span>
-                    </div>
-                    <div id="main-deck-grid" class="deck-grid" data-zone="main">
-                        <div class="deck-grid-empty">
-                            <p>Busca cartas a la izquierda y haz clic para agregarlas</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="deck-section">
-                    <div class="deck-section-header">
-                        <h3>Extra Deck</h3>
-                        <span id="extra-deck-count" class="deck-counter">0 / 15</span>
-                    </div>
-                    <div id="extra-deck-grid" class="deck-grid deck-grid-small" data-zone="extra">
-                    </div>
-                </div>
-                <div class="deck-section">
-                    <div class="deck-section-header">
-                        <h3>Side Deck</h3>
-                        <span id="side-deck-count" class="deck-counter">0 / 15</span>
-                    </div>
-                    <div id="side-deck-grid" class="deck-grid deck-grid-small" data-zone="side">
-                    </div>
-                </div>
-            </main>
-
-            <!-- RIGHT: Synergy Panel -->
-            <aside class="synergy-panel glass-card">
-                <h3>Análisis de Sinergia</h3>
-                <div id="synergy-content">
-                    <div class="synergy-placeholder">
-                        <p>Agrega cartas a tu mazo para ver el análisis</p>
-                    </div>
-                </div>
-            </aside>
-        </div>
-
-        <!-- Card Detail Modal -->
-        <div id="card-detail-modal" class="modal hidden">
-            <div class="modal-overlay"></div>
-            <div class="modal-content glass-card">
-                <button class="modal-close" id="modal-close-btn">✕</button>
-                <div class="card-detail-layout">
-                    <div class="card-detail-image">
-                        <img id="detail-card-img" src="" alt="Card Image">
-                    </div>
-                    <div class="card-detail-info">
-                        <h2 id="detail-card-name"></h2>
-                        <div class="card-detail-badges">
-                            <span id="detail-card-type" class="badge"></span>
-                            <span id="detail-card-attribute" class="badge"></span>
-                            <span id="detail-card-race" class="badge"></span>
-                        </div>
-                        <div id="detail-card-stats" class="card-stats-row"></div>
-                        <p id="detail-card-desc" class="card-description"></p>
-                        <div id="detail-card-archetype" class="card-archetype-info"></div>
-                        <div class="card-detail-actions">
-                            <button id="detail-add-main" class="btn btn-primary">+ Main Deck</button>
-                            <button id="detail-add-extra" class="btn btn-secondary">+ Extra Deck</button>
-                            <button id="detail-add-side" class="btn btn-secondary">+ Side Deck</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== DUEL SCREEN ===== -->
-    <section id="screen-duel" class="screen">
-        <div class="duel-layout">
-            <!-- Duel HUD -->
-            <div class="duel-hud glass-card">
-                <div class="hud-player hud-opponent">
-                    <span class="hud-label">IA Oponente</span>
-                    <div class="hud-lp">
-                        <span class="lp-icon"></span>
-                        <span id="opponent-lp" class="lp-value">8000</span>
-                    </div>
-                    <span id="opponent-deck-info" class="hud-deck-count">Deck: 40</span>
-                </div>
-                <div class="hud-center">
-                    <span id="turn-counter" class="turn-display">Turno 1</span>
-                    <span id="phase-display" class="phase-display">Draw Phase</span>
-                    <span id="turn-player-display" class="turn-player">Tu turno</span>
-                </div>
-                <div class="hud-player hud-self">
-                    <span class="hud-label">Tú</span>
-                    <div class="hud-lp">
-                        <span class="lp-icon"></span>
-                        <span id="player-lp" class="lp-value">8000</span>
-                    </div>
-                    <span id="player-deck-info" class="hud-deck-count">Deck: 40</span>
-                </div>
-            </div>
-
-            <!-- Duel Field -->
-            <div class="duel-field">
-                <!-- Opponent Field -->
-                <div class="field-half field-opponent">
-                    <div class="field-row monster-row">
-                        <div class="field-slot" data-slot="opp-m1"></div>
-                        <div class="field-slot" data-slot="opp-m2"></div>
-                        <div class="field-slot" data-slot="opp-m3"></div>
-                        <div class="field-slot" data-slot="opp-m4"></div>
-                        <div class="field-slot" data-slot="opp-m5"></div>
-                    </div>
-                    <div class="field-row spell-row">
-                        <div class="field-slot" data-slot="opp-st1"></div>
-                        <div class="field-slot" data-slot="opp-st2"></div>
-                        <div class="field-slot" data-slot="opp-st3"></div>
-                        <div class="field-slot" data-slot="opp-st4"></div>
-                        <div class="field-slot" data-slot="opp-st5"></div>
-                    </div>
-                    <div class="field-sides">
-                        <div class="field-slot field-slot-side" data-slot="opp-field" title="Field Zone"></div>
-                        <div class="field-slot field-slot-side" data-slot="opp-gy" title="Graveyard">GY</div>
-                        <div class="field-slot field-slot-side" data-slot="opp-deck" title="Deck">
-                            <div class="deck-pile"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Separator -->
-                <div class="field-separator"></div>
-
-                <!-- Player Field -->
-                <div class="field-half field-player">
-                    <div class="field-row spell-row">
-                        <div class="field-slot" data-slot="pl-st1"></div>
-                        <div class="field-slot" data-slot="pl-st2"></div>
-                        <div class="field-slot" data-slot="pl-st3"></div>
-                        <div class="field-slot" data-slot="pl-st4"></div>
-                        <div class="field-slot" data-slot="pl-st5"></div>
-                    </div>
-                    <div class="field-row monster-row">
-                        <div class="field-slot" data-slot="pl-m1"></div>
-                        <div class="field-slot" data-slot="pl-m2"></div>
-                        <div class="field-slot" data-slot="pl-m3"></div>
-                        <div class="field-slot" data-slot="pl-m4"></div>
-                        <div class="field-slot" data-slot="pl-m5"></div>
-                    </div>
-                    <div class="field-sides">
-                        <div class="field-slot field-slot-side" data-slot="pl-field" title="Field Zone"></div>
-                        <div class="field-slot field-slot-side" data-slot="pl-gy" title="Graveyard">GY</div>
-                        <div class="field-slot field-slot-side" data-slot="pl-deck" title="Deck">
-                            <div class="deck-pile"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Player Hand -->
-            <div class="hand-area">
-                <div id="player-hand" class="hand-cards"></div>
-            </div>
-
-            <!-- Duel Actions -->
-            <div class="duel-actions glass-card">
-                <button id="btn-duel-summon" class="btn btn-primary" disabled>Invocar</button>
-                <button id="btn-duel-set" class="btn btn-secondary" disabled>Colocar</button>
-                <button id="btn-duel-attack" class="btn btn-danger" disabled>Atacar</button>
-                <button id="btn-duel-activate" class="btn btn-accent" disabled>Activar</button>
-                <button id="btn-duel-next-phase" class="btn btn-secondary">Siguiente Fase →</button>
-                <button id="btn-duel-end-turn" class="btn btn-secondary">Terminar Turno</button>
-            </div>
-
-            <!-- Battle Log -->
-            <aside class="battle-log glass-card">
-                <h3>Registro de Batalla</h3>
-                <div id="battle-log-content" class="battle-log-entries">
-                    <div class="log-entry log-system">Preparando el duelo...</div>
-                </div>
-            </aside>
-        </div>
-
-        <!-- Duel Result Modal -->
-        <div id="duel-result-modal" class="modal hidden">
-            <div class="modal-overlay"></div>
-            <div class="modal-content glass-card result-modal">
-                <div id="result-icon" class="result-icon"></div>
-                <h2 id="result-title" class="result-title"></h2>
-                <p id="result-desc" class="result-desc"></p>
-                <div class="result-stats">
-                    <div class="result-stat">
-                        <span class="stat-label">Tus LP</span>
-                        <span id="result-player-lp" class="stat-value">0</span>
-                    </div>
-                    <div class="result-stat">
-                        <span class="stat-label">LP Oponente</span>
-                        <span id="result-opponent-lp" class="stat-value">0</span>
-                    </div>
-                    <div class="result-stat">
-                        <span class="stat-label">Turnos</span>
-                        <span id="result-turns" class="stat-value">0</span>
-                    </div>
-                </div>
-                <div class="result-actions">
-                    <button id="btn-back-builder" class="btn btn-primary btn-glow">Mejorar Mazo</button>
-                    <button id="btn-rematch" class="btn btn-secondary">Revancha</button>
-                    <button id="btn-result-home" class="btn btn-secondary">Inicio</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="toast-container"></div>
-
-    <!-- AI Generator Modal -->
-    <div id="ai-generator-modal" class="modal hidden">
-        <div class="modal-overlay"></div>
-        <div class="modal-content" style="max-width: 500px;">
-            <div class="modal-header">
-                <h2>Generador de Mazos IA</h2>
-                <button id="ai-close-btn" class="modal-close">✕</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Describe el mazo que quieres:</label>
-                    <textarea id="ai-prompt-input" class="input-field" rows="4" placeholder="Ej: Hazme un mazo agresivo de Dragón Blanco de Ojos Azules con cartas magicas." style="width: 100%; resize: none;"></textarea>
-                </div>
-                <div class="form-group" style="margin-bottom: 20px; display: flex; gap: 15px;">
-                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
-                        <input type="checkbox" id="ai-include-spells" checked>
-                        <span>Incluir Magias</span>
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
-                        <input type="checkbox" id="ai-include-traps" checked>
-                        <span>Incluir Trampas</span>
-                    </label>
-                </div>
-                <button id="btn-generate-ai" class="btn btn-primary btn-glow" style="width: 100%;">Generar Mazo</button>
-                <div id="ai-loading" class="hidden" style="margin-top: 15px; text-align: center; color: var(--accent-cyan);">
-                    <span class="spinner" style="width:20px;height:20px;vertical-align:middle;"></span> Consultando a Groq...
-                </div>
-            </div>
-        </div>
+<main>
+  <header>
+    <p class="sub" id="sub">Calendario de adviento · 25 regalos</p>
+    <h1 id="ttl"></h1>
+    <p class="msg" id="intro"></p>
+    <div class="bar">
+      <div class="prog"><i id="pb"></i></div>
+      <span id="pt"></span>
+      <button class="ghost" id="rs">Empezar de cero</button>
     </div>
+  </header>
 
-    <!-- AI Report Modal -->
-    <div id="ai-report-modal" class="modal hidden">
-        <div class="modal-overlay"></div>
-        <div class="modal-content" style="max-width: 550px;">
-            <div class="modal-header">
-                <h2>Reporte de Generacion IA</h2>
-                <button id="ai-report-close-btn" class="modal-close">&#x2715;</button>
-            </div>
-            <div class="modal-body">
-                <div id="ai-report-summary" style="margin-bottom: 15px; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--accent-green);">
-                </div>
-                <div id="ai-report-omitted" class="hidden">
-                    <h3 style="margin-bottom: 10px; color: var(--accent-orange);">Cartas Omitidas</h3>
-                    <div id="ai-report-list" style="max-height: 300px; overflow-y: auto; font-size: 0.9rem;">
-                    </div>
-                </div>
-                <button id="ai-report-ok-btn" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Entendido</button>
-            </div>
-        </div>
+  <section class="grid" id="g" aria-label="Regalos de diciembre"></section>
+</main>
+
+<dialog id="dl">
+  <div class="in">
+    <button class="x" id="cx" aria-label="Cerrar">×</button>
+    <div class="em" id="de"></div>
+    <span class="chip" id="dc"></span>
+    <h2 id="dt"></h2>
+    <figure class="polaroid" id="dpWrap" hidden>
+      <img id="dpImg" src="" alt="Recuerdo especial">
+      <span id="dpCap"></span>
+    </figure>
+    <p id="dx"></p>
+    <a class="go" id="dk" target="_blank" rel="noopener" hidden>Abrir sorpresa ✨</a>
+  </div>
+</dialog>
+
+<!-- Firebase (opcional: si configurás firebase-config.js se sincroniza en vivo entre dispositivos) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+const DEFAULT_DATA = {
+  para: "mi amor",
+  subtitulo: "Calendario de adviento · 25 regalos",
+  intro: "Cada día de diciembre hay un regalo esperándote. Algunos son virtuales y otros te los doy en persona. Con amor, tu novio.",
+  bloquearDiasFuturos: false,
+  regalos: [
+    {tipo:"virtual",emoji:"💌",titulo:"Una cartita",texto:"Hace 3 meses que mis días son mejores. Gracias por ser vos. Este es el primero de muchos regalitos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍫",titulo:"Chocolate",texto:"Hoy te toca un chocolate de los que más te gustan. Reclamalo con un abrazo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎶",titulo:"Nuestra playlist",texto:"Armé una lista con las canciones que me hacen pensar en vos. Escuchala con auriculares.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎬",titulo:"Vale por una peli",texto:"Vos elegís la peli, yo pongo los pochoclos y el sillón. Canjeable cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧦",titulo:"Medias navideñas",texto:"Unas medias calentitas, aunque haga calor. Son para estrenar en Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍦",titulo:"Vale por un helado",texto:"Un helado del gusto que quieras, en la heladería que elijas. Hoy invito yo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"📸",titulo:"Mi foto favorita",texto:"Esta es la foto nuestra que más me gusta, y te cuento por qué cuando nos veamos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🕯️",titulo:"Velita aromática",texto:"Para que armes tu rinconcito de relax. La probamos juntos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💆",titulo:"Vale por un masaje",texto:"20 minutos de masaje, con la música que quieras. Sin apuro.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🌷",titulo:"Una flor",texto:"Una flor para vos, porque sí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍝",titulo:"Cena hecha por mí",texto:"Cocino yo lo que me pidas. Lo prometo: no me quemo (mucho).",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎤",titulo:"Canción dedicada",texto:"Esta canción habla de nosotros. Dale play y fijate qué parte te hace acordar a algo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"📔",titulo:"Mini álbum",texto:"Unas fotos nuestras impresas para que las tengas siempre cerca.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌅",titulo:"Atardecer con mate",texto:"Vale por un atardecer en la Costanera, con mate y facturas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧸",titulo:"Un peluchito",texto:"Para que te acompañe cuando yo no esté. Se llama como vos quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🔮",titulo:"Predicciones 2027",texto:"Tres cosas que sé que vamos a hacer juntos el año que viene. Guardalas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🛋️",titulo:"Día de pijama",texto:"Vale por un día entero de pijama, series y cero obligaciones.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍪",titulo:"Galletitas caseras",texto:"Las hago yo, así que si salen raras, igual las comés con una sonrisa.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💙",titulo:"20 razones",texto:"Veinte razones por las que te quiero. Escribí las tuyas abajo y me las mostrás.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🚗",titulo:"Escapada de un día",texto:"Elegí un lugar cerca de la ciudad y nos vamos un día, solos nosotros.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"✨",titulo:"Algo azul",texto:"Un detalle azul, como vos. Es para que lo uses y pienses en mí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎞️",titulo:"Video sorpresa",texto:"Un videito corto con momentos nuestros. Preparate para emocionarte.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌟",titulo:"Vale por un deseo",texto:"Un deseo a tu elección, dentro de lo razonable. Canjealo cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎄",titulo:"Regalo de Nochebuena",texto:"Se abre juntos, antes de la cena. Es el primero de nuestra primera Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎁",titulo:"Regalo de Navidad",texto:"Feliz Navidad, mi amor. Este es el regalo grande, y no es nada comparado con lo que sos para mí.",link:"",imagen:"",pieFoto:""}
+  ]
+};
+
+const STORAGE_DATA_KEY = 'adviento-azul-data-v2';
+const STORAGE_OPEN_KEY = 'adviento-azul-open-v2';
+
+let appData = structuredClone(DEFAULT_DATA);
+let openedDoors = {};
+let activeModalIndex = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || 'null');
+  if (saved && Array.isArray(saved.regalos)) appData = saved;
+} catch(e) {}
+
+try {
+  openedDoors = JSON.parse(localStorage.getItem(STORAGE_OPEN_KEY) || '{}') || {};
+} catch(e) {}
+
+const saveOpened = () => {
+  try { localStorage.setItem(STORAGE_OPEN_KEY, JSON.stringify(openedDoors)); } catch(e) {}
+};
+
+// Sincronización en tiempo real entre pestañas del mismo navegador
+window.addEventListener('storage', (e) => {
+  if (e.key === STORAGE_DATA_KEY && e.newValue) {
+    try {
+      appData = JSON.parse(e.newValue);
+      renderAll();
+    } catch(err) {}
+  }
+});
+
+// Sincronización en vivo vía Firebase Realtime Database (si está configurado en firebase-config.js)
+if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIREBASE_CONFIG.databaseURL.includes('TU_PROYECTO')) {
+  try {
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    const dbRef = firebase.database().ref('calendario_adviento');
+    dbRef.on('value', (snap) => {
+      const val = snap.val();
+      if (val && Array.isArray(val.regalos)) {
+        appData = val;
+        try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData)); } catch(e) {}
+        renderAll();
+      }
+    });
+  } catch (err) {
+    console.warn('Firebase no inicializado:', err);
+  }
+}
+
+const now = new Date();
+const isDec = now.getMonth() === 11;
+const td = now.getDate();
+const g = document.getElementById('g');
+const dl = document.getElementById('dl');
+
+function renderHeader() {
+  document.getElementById('sub').textContent = appData.subtitulo || 'Calendario de adviento · 25 regalos';
+  document.getElementById('ttl').textContent = 'Para ' + (appData.para || 'mi amor');
+  document.getElementById('intro').textContent = appData.intro || '';
+}
+
+function renderGrid() {
+  g.innerHTML = '';
+  const list = appData.regalos || [];
+  list.forEach((r, i) => {
+    const b = document.createElement('button');
+    const isOpen = !!openedDoors[i];
+    b.className = 'door'
+      + (isOpen ? ' open' : '')
+      + (isDec && td === i + 1 ? ' today' : '')
+      + (i >= 23 ? ' big' : '');
+    b.setAttribute('aria-label', 'Regalo del día ' + (i + 1));
+    b.innerHTML =
+      '<span class="bow"></span>' +
+      '<b>' + (i + 1) + '</b>' +
+      (isOpen ? '<i>' + (r.emoji || '🎁') + '</i>' : '') +
+      (isOpen && r.imagen ? '<span class="photo-dot" title="Tiene foto"></span>' : '');
+    b.onclick = () => show(i);
+    g.appendChild(b);
+  });
+
+  const openedCount = Object.keys(openedDoors).filter(k => openedDoors[k] && Number(k) < list.length).length;
+  document.getElementById('pb').style.width = (list.length ? (openedCount / list.length * 100) : 0) + '%';
+  document.getElementById('pt').textContent = openedCount + ' de ' + list.length + ' regalos abiertos';
+}
+
+function fillModalContent(i) {
+  const r = appData.regalos[i];
+  if (!r) return;
+  const lock = appData.bloquearDiasFuturos && !(isDec && td >= i + 1);
+  const E = id => document.getElementById(id);
+
+  if (lock) {
+    E('de').textContent = '⏳';
+    E('dc').textContent = 'Todavía no';
+    E('dc').className = 'chip';
+    E('dt').textContent = 'Falta un poquito';
+    E('dpWrap').hidden = true;
+    E('dx').textContent = 'Este regalo se abre el ' + (i + 1) + ' de diciembre.';
+    E('dk').hidden = true;
+    return false;
+  }
+
+  E('de').textContent = r.emoji || '🎁';
+  E('dc').textContent = r.tipo === 'fisico' ? 'Regalo para recibir en persona 🎁' : 'Regalo virtual ✨';
+  E('dc').className = 'chip' + (r.tipo === 'fisico' ? ' f' : '');
+  E('dt').textContent = r.titulo || ('Día ' + (i + 1));
+  E('dx').textContent = r.texto || '';
+
+  if (r.imagen) {
+    E('dpImg').src = r.imagen;
+    E('dpCap').textContent = r.pieFoto || ('Día ' + (i + 1) + ' · Con amor');
+    E('dpWrap').hidden = false;
+  } else {
+    E('dpWrap').hidden = true;
+    E('dpImg').src = '';
+  }
+
+  if (r.link) {
+    E('dk').href = r.link;
+    E('dk').hidden = false;
+  } else {
+    E('dk').hidden = true;
+  }
+  return true;
+}
+
+function renderAll() {
+  renderHeader();
+  renderGrid();
+  if (dl.open && activeModalIndex !== null) {
+    fillModalContent(activeModalIndex);
+  }
+}
+
+function show(i) {
+  activeModalIndex = i;
+  const unlocked = fillModalContent(i);
+  if (!unlocked) {
+    dl.showModal();
+    return;
+  }
+  const first = !openedDoors[i];
+  openedDoors[i] = true;
+  saveOpened();
+  renderGrid();
+  dl.showModal();
+  if (first) burst();
+}
+
+function burst() {
+  const c = document.getElementById('cf');
+  const C = ['#fff', '#8ec5ff', '#4b86ff', '#ffd98a'];
+  for (let k = 0; k < 46; k++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = C[k % 4];
+    p.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    p.style.animationName = 'fall';
+    c.appendChild(p);
+  }
+  setTimeout(() => c.innerHTML = '', 3800);
+}
+
+document.getElementById('cx').onclick = () => { dl.close(); activeModalIndex = null; };
+dl.addEventListener('click', e => { if (e.target === dl) { dl.close(); activeModalIndex = null; } });
+document.getElementById('rs').onclick = () => {
+  if (confirm('¿Cerrar todos los regalos de nuevo?')) {
+    openedDoors = {};
+    saveOpened();
+    renderGrid();
+  }
+};
+
+const sn = document.getElementById('snow');
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement('i');
+  s.textContent = '❄';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.fontSize = (8 + Math.random() * 14) + 'px';
+  s.style.opacity = .25 + Math.random() * .5;
+  s.style.animationDuration = (9 + Math.random() * 12) + 's';
+  s.style.animationDelay = (-Math.random() * 20) + 's';
+  sn.appendChild(s);
+}
+
+renderAll();
+</script>
+</body>
+</html>
+admin.html (tu panel privado): 
+
+
+proyecto_adviento/admin
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Privado · Editor de Regalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06122e;
+  --card:#0d2152;
+  --card-2:#122b69;
+  --border:rgba(142,197,255,.22);
+  --sky:#8ec5ff;
+  --ice:#eaf4ff;
+  --gold:#ffd98a;
+  --royal:#2563eb;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --danger:#f87171;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  color:var(--ice);
+  background:radial-gradient(900px 480px at 15% -10%,#1e40af 0%,transparent 65%),linear-gradient(180deg,#091940 0%,#050e26 100%);
+  padding-bottom:64px;
+}
+header.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(6,18,46,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 20px;
+}
+.topbar-in{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand h1{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:24px;
+  margin:0;
+  color:#fff;
+}
+.badge{
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:99px;
+  background:rgba(52,211,153,.14);
+  color:var(--ok);
+  border:1px solid rgba(52,211,153,.35);
+}
+.badge.local{
+  background:rgba(251,191,36,.14);
+  color:var(--warn);
+  border-color:rgba(251,191,36,.35);
+}
+.actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+button, .btn{
+  font:inherit;
+  cursor:pointer;
+  border-radius:12px;
+  border:1px solid var(--border);
+  padding:9px 15px;
+  font-size:14px;
+  font-weight:600;
+  transition:transform .15s, background .2s, border-color .2s;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+button:active, .btn:active{transform:scale(.98)}
+.btn-primary{
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#fff;
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 6px 18px rgba(29,78,216,.35);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.btn-ghost{
+  background:rgba(255,255,255,.06);
+  color:var(--ice);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-danger{
+  background:rgba(248,113,113,.12);
+  color:#fecaca;
+  border-color:rgba(248,113,113,.3);
+}
+.btn-danger:hover{background:rgba(248,113,113,.22)}
+
+.wrap{
+  max-width:1040px;
+  margin:24px auto 0;
+  padding:0 18px;
+  display:grid;
+  gap:22px;
+}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 16px 36px rgba(2,8,28,.4);
+}
+.panel h2{
+  margin:0 0 16px;
+  font-size:18px;
+  color:var(--sky);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+label.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  font-weight:600;
+  color:#bfd7ff;
+}
+input[type="text"], input[type="url"], input[type="password"], textarea, select{
+  width:100%;
+  background:rgba(4,12,34,.65);
+  border:1px solid rgba(142,197,255,.28);
+  border-radius:12px;
+  padding:10px 12px;
+  color:#fff;
+  font:inherit;
+  font-size:14px;
+  transition:border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus, select:focus{
+  outline:none;
+  border-color:var(--sky);
+  box-shadow:0 0 0 3px rgba(142,197,255,.18);
+}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+
+.switch-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  background:rgba(4,12,34,.45);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-top:14px;
+}
+.switch-row span{font-size:14px;color:#dbeafe}
+.switch-row small{display:block;color:#93c5fd;font-size:12px;margin-top:2px}
+input[type="checkbox"]{
+  width:20px;
+  height:20px;
+  accent-color:#3b82f6;
+  cursor:pointer;
+}
+
+.notice{
+  background:rgba(255,217,138,.1);
+  border:1px solid rgba(255,217,138,.32);
+  color:#fef08a;
+  border-radius:14px;
+  padding:13px 16px;
+  font-size:13px;
+  line-height:1.55;
+}
+.notice code{
+  background:rgba(0,0,0,.35);
+  padding:2px 6px;
+  border-radius:6px;
+  color:#fff;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:18px;
+}
+.gift-card{
+  background:var(--card-2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+  transition:border-color .2s, transform .2s;
+}
+.gift-card:hover{border-color:rgba(142,197,255,.5)}
+.gift-card.special{
+  border-color:rgba(255,217,138,.55);
+  background:linear-gradient(165deg,#18347a 0%,#1d2f5e 100%);
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.day-pill{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:20px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.day-pill span{
+  font-family:'DM Sans',sans-serif;
+  font-style:normal;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  padding:3px 8px;
+  border-radius:99px;
+  background:rgba(255,217,138,.2);
+  color:var(--gold);
+}
+.row-inline{
+  display:grid;
+  grid-template-columns:74px 1fr;
+  gap:10px;
+}
+.emoji-input{
+  text-align:center;
+  font-size:22px !important;
+  padding:7px !important;
+}
+
+/* Upload de imagen */
+.img-box{
+  border:1px dashed rgba(142,197,255,.4);
+  border-radius:14px;
+  padding:12px;
+  background:rgba(4,12,34,.42);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.img-preview{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  background:#040c22;
+}
+.img-preview img{
+  display:block;
+  width:100%;
+  max-height:170px;
+  object-fit:cover;
+}
+.img-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.upload-label{
+  flex:1;
+  text-align:center;
+  justify-content:center;
+  background:rgba(59,130,246,.2);
+  border:1px solid rgba(96,165,250,.45);
+  color:#dbeafe;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.upload-label:hover{background:rgba(59,130,246,.32)}
+.upload-label input{display:none}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:100;
+  background:#10b981;
+  color:#042f2e;
+  font-weight:700;
+  padding:12px 18px;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  transform:translateY(120%);
+  opacity:0;
+  transition:transform .28s ease, opacity .28s ease;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Pantalla opcional de clave local */
+.lock-screen{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:rgba(5,14,38,.94);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.lock-box{
+  width:min(380px,100%);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.lock-box h2{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  margin:0;
+  font-size:28px;
+}
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+  <form class="lock-box" id="pinForm">
+    <div style="font-size:42px">🔐</div>
+    <h2>Acceso Privado</h2>
+    <p style="margin:0;font-size:14px;color:#bfd7ff">Ingresá tu PIN de administrador para editar los regalos en vivo.</p>
+    <input type="password" id="pinInput" placeholder="PIN (por defecto: 1234)" autocomplete="current-password" required>
+    <button type="submit" class="btn-primary" style="justify-content:center;padding:12px">Entrar al panel</button>
+    <small id="pinError" style="color:#fca5a5;display:none">PIN incorrecto. Probá de nuevo.</small>
+  </form>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>Editor de Adviento</h1>
+      <span class="badge local" id="syncBadge">Modo local (este navegador)</span>
     </div>
+    <div class="actions">
+      <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost">Ver vista de ella ↗</a>
+      <button type="button" class="btn btn-primary" id="saveNowBtn">💾 Guardar y publicar ahora</button>
+    </div>
+  </div>
+</header>
 
-    <!-- Scripts -->
-    <script src="js/config.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/aiService.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/deckValidator.js"></script>
-    <script src="js/synergyEngine.js"></script>
-    <script src="js/deckBuilder.js"></script>
-    <script src="js/aiDeckGenerator.js"></script>
-    <script src="js/duelSimulator.js"></script>
-    <script src="js/app.js"></script>
+<div class="wrap">
+  <div class="notice" id="firebaseNotice">
+    <strong>💡 Sincronización en vivo entre dispositivos:</strong> Cada cambio que hagas aquí se guarda automáticamente al instante. Si subís los archivos a un hosting (Netlify, Vercel, GitHub Pages) y pegás tus datos de Firebase en <code>firebase-config.js</code>, cuando edites un regalo o subas una foto desde tu compu se actualizará en vivo en el celular de ella sin que tenga que recargar.
+  </div>
+
+  <section class="panel">
+    <h2>
+      <span>⚙️ Configuración General</span>
+      <span style="font-size:12px;font-weight:500;color:#93c5fd" id="lastSavedText">Listo para editar</span>
+    </h2>
+    <div class="grid-2">
+      <label class="field">
+        Nombre o apodo de ella
+        <input type="text" id="cfgPara" placeholder="Ej: mi amor, Cami...">
+      </label>
+      <label class="field">
+        Subtítulo superior
+        <input type="text" id="cfgSub" placeholder="Calendario de adviento · 25 regalos">
+      </label>
+    </div>
+    <div style="margin-top:14px">
+      <label class="field">
+        Dedicatoria principal
+        <textarea id="cfgIntro" rows="2"></textarea>
+      </label>
+    </div>
+    <div class="switch-row">
+      <div>
+        <span>Bloquear días futuros de diciembre</span>
+        <small>Si está activo, solo podrá abrir hasta el día actual de diciembre.</small>
+      </div>
+      <input type="checkbox" id="cfgLock">
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <label class="field">
+        Cambiar PIN de este panel
+        <input type="text" id="cfgPin" placeholder="1234">
+      </label>
+      <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost" id="exportBtn">⬇️ Exportar respaldo (.json)</button>
+        <label class="btn btn-ghost" style="margin:0;cursor:pointer">
+          ⬆️ Importar respaldo
+          <input type="file" id="importInput" accept="application/json" style="display:none">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>
+      <span>🎁 Los 25 Regalos (Edición en vivo)</span>
+      <span style="font-size:13px;color:#93c5fd">25 días</span>
+    </h2>
+    <div class="cards" id="cardsContainer"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast">✓ Cambios publicados en vivo</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+const DEFAULT_DATA = {
+  para: "mi amor",
+  subtitulo: "Calendario de adviento · 25 regalos",
+  intro: "Cada día de diciembre hay un regalo esperándote. Algunos son virtuales y otros te los doy en persona. Con amor, tu novio.",
+  bloquearDiasFuturos: false,
+  regalos: [
+    {tipo:"virtual",emoji:"💌",titulo:"Una cartita",texto:"Hace 3 meses que mis días son mejores. Gracias por ser vos. Este es el primero de muchos regalitos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍫",titulo:"Chocolate",texto:"Hoy te toca un chocolate de los que más te gustan. Reclamalo con un abrazo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎶",titulo:"Nuestra playlist",texto:"Armé una lista con las canciones que me hacen pensar en vos. Escuchala con auriculares.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎬",titulo:"Vale por una peli",texto:"Vos elegís la peli, yo pongo los pochoclos y el sillón. Canjeable cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧦",titulo:"Medias navideñas",texto:"Unas medias calentitas, aunque haga calor. Son para estrenar en Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍦",titulo:"Vale por un helado",texto:"Un helado del gusto que quieras, en la heladería que elijas. Hoy invito yo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"📸",titulo:"Mi foto favorita",texto:"Esta es la foto nuestra que más me gusta, y te cuento por qué cuando nos veamos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🕯️",titulo:"Velita aromática",texto:"Para que armes tu rinconcito de relax. La probamos juntos.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💆",titulo:"Vale por un masaje",texto:"20 minutos de masaje, con la música que quieras. Sin apuro.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🌷",titulo:"Una flor",texto:"Una flor para vos, porque sí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🍝",titulo:"Cena hecha por mí",texto:"Cocino yo lo que me pidas. Lo prometo: no me quemo (mucho).",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎤",titulo:"Canción dedicada",texto:"Esta canción habla de nosotros. Dale play y fijate qué parte te hace acordar a algo.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"📔",titulo:"Mini álbum",texto:"Unas fotos nuestras impresas para que las tengas siempre cerca.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌅",titulo:"Atardecer con mate",texto:"Vale por un atardecer en la Costanera, con mate y facturas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🧸",titulo:"Un peluchito",texto:"Para que te acompañe cuando yo no esté. Se llama como vos quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🔮",titulo:"Predicciones 2027",texto:"Tres cosas que sé que vamos a hacer juntos el año que viene. Guardalas.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🛋️",titulo:"Día de pijama",texto:"Vale por un día entero de pijama, series y cero obligaciones.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🍪",titulo:"Galletitas caseras",texto:"Las hago yo, así que si salen raras, igual las comés con una sonrisa.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"💙",titulo:"20 razones",texto:"Veinte razones por las que te quiero. Escribí las tuyas abajo y me las mostrás.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🚗",titulo:"Escapada de un día",texto:"Elegí un lugar cerca de la ciudad y nos vamos un día, solos nosotros.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"✨",titulo:"Algo azul",texto:"Un detalle azul, como vos. Es para que lo uses y pienses en mí.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🎞️",titulo:"Video sorpresa",texto:"Un videito corto con momentos nuestros. Preparate para emocionarte.",link:"",imagen:"",pieFoto:""},
+    {tipo:"virtual",emoji:"🌟",titulo:"Vale por un deseo",texto:"Un deseo a tu elección, dentro de lo razonable. Canjealo cuando quieras.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎄",titulo:"Regalo de Nochebuena",texto:"Se abre juntos, antes de la cena. Es el primero de nuestra primera Navidad.",link:"",imagen:"",pieFoto:""},
+    {tipo:"fisico",emoji:"🎁",titulo:"Regalo de Navidad",texto:"Feliz Navidad, mi amor. Este es el regalo grande, y no es nada comparado con lo que sos para mí.",link:"",imagen:"",pieFoto:""}
+  ]
+};
+
+const STORAGE_DATA_KEY = 'adviento-azul-data-v2';
+const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
+
+let appData = structuredClone(DEFAULT_DATA);
+let dbRef = null;
+let saveTimer = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || 'null');
+  if (saved && Array.isArray(saved.regalos)) appData = saved;
+} catch(e) {}
+
+// PIN de acceso al panel separado
+const getPin = () => localStorage.getItem(STORAGE_PIN_KEY) || '1234';
+const lockScreen = document.getElementById('lockScreen');
+if (sessionStorage.getItem('adviento-admin-unlocked') === '1') {
+  lockScreen.style.display = 'none';
+}
+document.getElementById('pinForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = document.getElementById('pinInput').value.trim();
+  if (val === getPin()) {
+    sessionStorage.setItem('adviento-admin-unlocked', '1');
+    lockScreen.style.display = 'none';
+  } else {
+    document.getElementById('pinError').style.display = 'block';
+  }
+});
+
+// Conectar Firebase si está configurado
+if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIREBASE_CONFIG.databaseURL.includes('TU_PROYECTO')) {
+  try {
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    dbRef = firebase.database().ref('calendario_adviento');
+    const badge = document.getElementById('syncBadge');
+    badge.textContent = '● En vivo en la nube (Firebase)';
+    badge.classList.remove('local');
+    document.getElementById('firebaseNotice').style.display = 'none';
+
+    dbRef.once('value').then((snap) => {
+      const val = snap.val();
+      if (val && Array.isArray(val.regalos)) {
+        appData = val;
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+        hydrateForm();
+        renderCards();
+      } else {
+        dbRef.set(appData);
+      }
+    });
+  } catch (err) {
+    console.warn('Error Firebase:', err);
+  }
+}
+
+function showToast(msg = '✓ Cambios publicados en vivo') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function persistData(immediate = false) {
+  const run = () => {
+    try {
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+    } catch (e) {
+      alert('El almacenamiento local está lleno (probá usar imágenes más livianas).');
+    }
+    if (dbRef) {
+      dbRef.set(appData).then(() => {
+        document.getElementById('lastSavedText').textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      });
+    } else {
+      document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    if (immediate) showToast();
+  };
+
+  clearTimeout(saveTimer);
+  if (immediate) run();
+  else saveTimer = setTimeout(run, 350);
+}
+
+// Optimización automática de imagen subida para carga rápida y compatibilidad total
+function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round(h * (maxWidth / w));
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function hydrateForm() {
+  document.getElementById('cfgPara').value = appData.para || '';
+  document.getElementById('cfgSub').value = appData.subtitulo || '';
+  document.getElementById('cfgIntro').value = appData.intro || '';
+  document.getElementById('cfgLock').checked = !!appData.bloquearDiasFuturos;
+  document.getElementById('cfgPin').value = getPin();
+}
+
+document.getElementById('cfgPara').addEventListener('input', e => { appData.para = e.target.value; persistData(); });
+document.getElementById('cfgSub').addEventListener('input', e => { appData.subtitulo = e.target.value; persistData(); });
+document.getElementById('cfgIntro').addEventListener('input', e => { appData.intro = e.target.value; persistData(); });
+document.getElementById('cfgLock').addEventListener('change', e => { appData.bloquearDiasFuturos = e.target.checked; persistData(true); });
+document.getElementById('cfgPin').addEventListener('change', e => {
+  const v = e.target.value.trim();
+  if (v) {
+    localStorage.setItem(STORAGE_PIN_KEY, v);
+    showToast('✓ PIN actualizado');
+  }
+});
+document.getElementById('saveNowBtn').addEventListener('click', () => persistData(true));
+
+// Exportar / Importar respaldo
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'respaldo-calendario-adviento.json';
+  a.click();
+});
+document.getElementById('importInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && Array.isArray(parsed.regalos)) {
+        appData = parsed;
+        hydrateForm();
+        renderCards();
+        persistData(true);
+      } else {
+        alert('El archivo no tiene el formato correcto.');
+      }
+    } catch (err) {
+      alert('No se pudo leer el archivo JSON.');
+    }
+  };
+  reader.readAsText(file);
+});
+
+function renderCards() {
+  const container = document.getElementById('cardsContainer');
+  container.innerHTML = '';
+
+  appData.regalos.forEach((r, i) => {
+    const card = document.createElement('article');
+    card.className = 'gift-card' + (i >= 23 ? ' special' : '');
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="day-pill">
+          Día ${i + 1}
+          ${i === 23 ? '<span>Nochebuena</span>' : ''}
+          ${i === 24 ? '<span>Navidad</span>' : ''}
+        </div>
+        <select data-field="tipo" style="width:auto;padding:6px 10px;font-size:12px">
+          <option value="virtual" ${r.tipo === 'virtual' ? 'selected' : ''}>✨ Virtual</option>
+          <option value="fisico" ${r.tipo === 'fisico' ? 'selected' : ''}>🎁 En persona</option>
+        </select>
+      </div>
+
+      <div class="row-inline">
+        <label class="field">
+          Emoji
+          <input type="text" class="emoji-input" data-field="emoji" value="${escapeHtml(r.emoji || '')}" maxlength="4">
+        </label>
+        <label class="field">
+          Título del regalo
+          <input type="text" data-field="titulo" value="${escapeHtml(r.titulo || '')}">
+        </label>
+      </div>
+
+      <label class="field">
+        Mensaje / dedicatoria
+        <textarea data-field="texto">${escapeHtml(r.texto || '')}</textarea>
+      </label>
+
+      <label class="field">
+        Enlace opcional (Spotify, YouTube, Drive, etc.)
+        <input type="url" data-field="link" placeholder="https://..." value="${escapeHtml(r.link || '')}">
+      </label>
+
+      <div class="img-box">
+        <div class="img-preview" ${r.imagen ? '' : 'hidden'}>
+          <img src="${r.imagen || ''}" alt="Vista previa día ${i + 1}">
+        </div>
+        <div class="img-actions">
+          <label class="upload-label">
+            📷 ${r.imagen ? 'Cambiar foto' : 'Subir foto'}
+            <input type="file" accept="image/*" class="file-input">
+          </label>
+          <button type="button" class="btn-danger remove-img-btn" ${r.imagen ? '' : 'hidden'}>Quitar</button>
+        </div>
+        <input type="text" data-field="pieFoto" placeholder="Texto escrito en el marco Polaroid (opcional)" value="${escapeHtml(r.pieFoto || '')}" ${r.imagen ? '' : 'hidden'}>
+      </div>
+    `;
+
+    card.querySelectorAll('[data-field]').forEach(el => {
+      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evt, (e) => {
+        const field = e.target.getAttribute('data-field');
+        appData.regalos[i][field] = e.target.value;
+        persistData(el.tagName === 'SELECT');
+      });
+    });
+
+    const fileInput = card.querySelector('.file-input');
+    const previewDiv = card.querySelector('.img-preview');
+    const previewImg = previewDiv.querySelector('img');
+    const removeBtn = card.querySelector('.remove-img-btn');
+    const pieInput = card.querySelector('[data-field="pieFoto"]');
+    const uploadLabel = card.querySelector('.upload-label');
+
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file);
+        appData.regalos[i].imagen = dataUrl;
+        previewImg.src = dataUrl;
+        previewDiv.hidden = false;
+        removeBtn.hidden = false;
+        pieInput.hidden = false;
+        uploadLabel.childNodes[0].textContent = '📷 Cambiar foto ';
+        persistData(true);
+      } catch (err) {
+        alert('No se pudo procesar la imagen.');
+      }
+    });
+
+    removeBtn.addEventListener('click', () => {
+      appData.regalos[i].imagen = '';
+      appData.regalos[i].pieFoto = '';
+      previewImg.src = '';
+      previewDiv.hidden = true;
+      removeBtn.hidden = true;
+      pieInput.hidden = true;
+      pieInput.value = '';
+      uploadLabel.childNodes[0].textContent = '📷 Subir foto ';
+      persistData(true);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+hydrateForm();
+renderCards();
+</script>
 </body>
 </html>
