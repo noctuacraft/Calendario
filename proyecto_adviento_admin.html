@@ -473,7 +473,7 @@ input[type="checkbox"]{
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="firebase-config.js"></script>
+<script src="proyecto_adviento_firebase-config.js"></script>
 
 <script>
 const DEFAULT_DATA = {
@@ -548,7 +548,8 @@ if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIRE
     const badge = document.getElementById('syncBadge');
     badge.textContent = 'En vivo en la nube (Firebase)';
     badge.classList.remove('local');
-    document.getElementById('firebaseNotice').style.display = 'none';
+    const notice = document.getElementById('firebaseNotice');
+    if (notice) notice.style.display = 'none';
 
     dbRef.once('value').then((snap) => {
       const val = snap.val();
@@ -585,6 +586,10 @@ function persistData(immediate = false, customToast = null) {
     if (dbRef) {
       dbRef.set(appData).then(() => {
         document.getElementById('lastSavedText').textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      }).catch((err) => {
+        console.error('Error al guardar en Firebase:', err);
+        document.getElementById('lastSavedText').textContent = 'Error al sincronizar con Firebase';
+        showToast('Error al guardar en la nube: revisá las reglas de Firebase');
       });
     } else {
       document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
