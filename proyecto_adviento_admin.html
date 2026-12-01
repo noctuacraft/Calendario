@@ -7,16 +7,16 @@
 <title>Panel Privado · Editor de Regalos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06122e;
-  --card:#0d2152;
-  --card-2:#122b69;
-  --border:rgba(142,197,255,.22);
-  --sky:#8ec5ff;
-  --ice:#eaf4ff;
-  --gold:#ffd98a;
+  --bg:#050e26;
+  --card:#0b1c47;
+  --card-2:#10255c;
+  --border:rgba(147,197,253,.2);
+  --sky:#93c5fd;
+  --ice:#eff6ff;
+  --gold:#f7e2b2;
   --royal:#2563eb;
   --ok:#34d399;
   --warn:#fbbf24;
@@ -27,22 +27,22 @@
 body{
   margin:0;
   min-height:100vh;
-  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
   color:var(--ice);
-  background:radial-gradient(900px 480px at 15% -10%,#1e40af 0%,transparent 65%),linear-gradient(180deg,#091940 0%,#050e26 100%);
-  padding-bottom:64px;
+  background:radial-gradient(900px 480px at 15% -10%,#1e40af 0%,transparent 65%),linear-gradient(180deg,#08173d 0%,#040c24 100%);
+  padding-bottom:72px;
 }
 header.topbar{
   position:sticky;
   top:0;
   z-index:20;
-  background:rgba(6,18,46,.88);
+  background:rgba(5,14,38,.9);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
   padding:14px 20px;
 }
 .topbar-in{
-  max-width:1040px;
+  max-width:1080px;
   margin:0 auto;
   display:flex;
   align-items:center;
@@ -56,16 +56,16 @@ header.topbar{
   gap:12px;
 }
 .brand h1{
-  font-family:'Fraunces',serif;
+  font-family:'Cormorant Garamond',serif;
   font-style:italic;
-  font-size:24px;
+  font-size:28px;
   margin:0;
   color:#fff;
 }
 .badge{
   font-size:12px;
   font-weight:700;
-  padding:4px 10px;
+  padding:4px 11px;
   border-radius:99px;
   background:rgba(52,211,153,.14);
   color:var(--ok);
@@ -88,7 +88,7 @@ button, .btn{
   border-radius:12px;
   border:1px solid var(--border);
   padding:9px 15px;
-  font-size:14px;
+  font-size:13.5px;
   font-weight:600;
   transition:transform .15s, background .2s, border-color .2s;
   text-decoration:none;
@@ -109,15 +109,23 @@ button:active, .btn:active{transform:scale(.98)}
   color:var(--ice);
 }
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-warn{
+  background:rgba(251,191,36,.14);
+  color:#fde68a;
+  border-color:rgba(251,191,36,.35);
+}
+.btn-warn:hover{background:rgba(251,191,36,.24)}
 .btn-danger{
   background:rgba(248,113,113,.12);
   color:#fecaca;
   border-color:rgba(248,113,113,.3);
+  padding:7px 11px;
+  font-size:12.5px;
 }
 .btn-danger:hover{background:rgba(248,113,113,.22)}
 
 .wrap{
-  max-width:1040px;
+  max-width:1080px;
   margin:24px auto 0;
   padding:0 18px;
   display:grid;
@@ -128,16 +136,17 @@ button:active, .btn:active{transform:scale(.98)}
   border:1px solid var(--border);
   border-radius:20px;
   padding:22px;
-  box-shadow:0 16px 36px rgba(2,8,28,.4);
+  box-shadow:0 16px 36px rgba(2,8,28,.42);
 }
 .panel h2{
   margin:0 0 16px;
-  font-size:18px;
+  font-size:17px;
   color:var(--sky);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
+  flex-wrap:wrap;
 }
 .grid-2{
   display:grid;
@@ -154,8 +163,8 @@ label.field{
 }
 input[type="text"], input[type="url"], input[type="password"], textarea, select{
   width:100%;
-  background:rgba(4,12,34,.65);
-  border:1px solid rgba(142,197,255,.28);
+  background:rgba(4,12,34,.68);
+  border:1px solid rgba(147,197,253,.26);
   border-radius:12px;
   padding:10px 12px;
   color:#fff;
@@ -166,7 +175,7 @@ input[type="text"], input[type="url"], input[type="password"], textarea, select{
 input:focus, textarea:focus, select:focus{
   outline:none;
   border-color:var(--sky);
-  box-shadow:0 0 0 3px rgba(142,197,255,.18);
+  box-shadow:0 0 0 3px rgba(147,197,253,.18);
 }
 textarea{resize:vertical;min-height:76px;line-height:1.5}
 
@@ -181,8 +190,8 @@ textarea{resize:vertical;min-height:76px;line-height:1.5}
   padding:12px 16px;
   margin-top:14px;
 }
-.switch-row span{font-size:14px;color:#dbeafe}
-.switch-row small{display:block;color:#93c5fd;font-size:12px;margin-top:2px}
+.switch-row span{font-size:14px;color:#dbeafe;font-weight:600}
+.switch-row small{display:block;color:#93c5fd;font-size:12px;margin-top:2px;font-weight:400}
 input[type="checkbox"]{
   width:20px;
   height:20px;
@@ -191,8 +200,8 @@ input[type="checkbox"]{
 }
 
 .notice{
-  background:rgba(255,217,138,.1);
-  border:1px solid rgba(255,217,138,.32);
+  background:rgba(247,226,178,.09);
+  border:1px solid rgba(247,226,178,.28);
   color:#fef08a;
   border-radius:14px;
   padding:13px 16px;
@@ -208,7 +217,7 @@ input[type="checkbox"]{
 
 .cards{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
   gap:18px;
 }
 .gift-card{
@@ -220,12 +229,12 @@ input[type="checkbox"]{
   flex-direction:column;
   gap:12px;
   position:relative;
-  transition:border-color .2s, transform .2s;
+  transition:border-color .2s;
 }
-.gift-card:hover{border-color:rgba(142,197,255,.5)}
+.gift-card:hover{border-color:rgba(147,197,253,.5)}
 .gift-card.special{
-  border-color:rgba(255,217,138,.55);
-  background:linear-gradient(165deg,#18347a 0%,#1d2f5e 100%);
+  border-color:rgba(247,226,178,.55);
+  background:linear-gradient(165deg,#173275 0%,#1c2e5c 100%);
 }
 .card-head{
   display:flex;
@@ -234,40 +243,30 @@ input[type="checkbox"]{
   gap:10px;
 }
 .day-pill{
-  font-family:'Fraunces',serif;
+  font-family:'Cormorant Garamond',serif;
   font-style:italic;
-  font-size:20px;
+  font-weight:700;
+  font-size:23px;
   color:#fff;
   display:flex;
   align-items:center;
   gap:8px;
 }
 .day-pill span{
-  font-family:'DM Sans',sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   font-style:normal;
-  font-size:11px;
+  font-size:10.5px;
   font-weight:700;
   text-transform:uppercase;
-  letter-spacing:.05em;
+  letter-spacing:.06em;
   padding:3px 8px;
   border-radius:99px;
-  background:rgba(255,217,138,.2);
+  background:rgba(247,226,178,.2);
   color:var(--gold);
 }
-.row-inline{
-  display:grid;
-  grid-template-columns:74px 1fr;
-  gap:10px;
-}
-.emoji-input{
-  text-align:center;
-  font-size:22px !important;
-  padding:7px !important;
-}
 
-/* Upload de imagen */
-.img-box{
-  border:1px dashed rgba(142,197,255,.4);
+.attach-box{
+  border:1px dashed rgba(147,197,253,.38);
   border-radius:14px;
   padding:12px;
   background:rgba(4,12,34,.42);
@@ -287,21 +286,54 @@ input[type="checkbox"]{
   max-height:170px;
   object-fit:cover;
 }
-.img-actions{
+.pdf-pill,.audio-pill{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:rgba(37,99,235,.18);
+  border:1px solid rgba(96,165,250,.38);
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:12.5px;
+  color:#dbeafe;
+}
+.audio-pill{
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+}
+.audio-pill-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.pdf-pill span,.audio-pill-head span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.admin-audio-preview{
+  width:100%;
+  height:34px;
+}
+.attach-actions{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
 }
 .upload-label{
   flex:1;
+  min-width:115px;
   text-align:center;
   justify-content:center;
   background:rgba(59,130,246,.2);
   border:1px solid rgba(96,165,250,.45);
   color:#dbeafe;
-  padding:8px 12px;
+  padding:8px 10px;
   border-radius:10px;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:600;
   cursor:pointer;
   display:inline-flex;
@@ -328,12 +360,11 @@ input[type="checkbox"]{
 }
 .toast.show{transform:translateY(0);opacity:1}
 
-/* Pantalla opcional de clave local */
 .lock-screen{
   position:fixed;
   inset:0;
   z-index:90;
-  background:rgba(5,14,38,.94);
+  background:rgba(4,12,36,.95);
   backdrop-filter:blur(10px);
   display:flex;
   align-items:center;
@@ -353,10 +384,10 @@ input[type="checkbox"]{
   box-shadow:0 24px 60px rgba(0,0,0,.6);
 }
 .lock-box h2{
-  font-family:'Fraunces',serif;
+  font-family:'Cormorant Garamond',serif;
   font-style:italic;
   margin:0;
-  font-size:28px;
+  font-size:30px;
 }
 </style>
 </head>
@@ -364,7 +395,6 @@ input[type="checkbox"]{
 
 <div class="lock-screen" id="lockScreen">
   <form class="lock-box" id="pinForm">
-    <div style="font-size:42px">🔐</div>
     <h2>Acceso Privado</h2>
     <p style="margin:0;font-size:14px;color:#bfd7ff">Ingresá tu PIN de administrador para editar los regalos en vivo.</p>
     <input type="password" id="pinInput" placeholder="PIN (por defecto: 1234)" autocomplete="current-password" required>
@@ -380,20 +410,16 @@ input[type="checkbox"]{
       <span class="badge local" id="syncBadge">Modo local (este navegador)</span>
     </div>
     <div class="actions">
+      <button type="button" class="btn btn-warn" id="resetDoorsBtn" title="Vuelve a cerrar las 25 cajas para probar desde cero">Reiniciar cajas abiertas</button>
       <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost">Ver vista de ella ↗</a>
-      <button type="button" class="btn btn-primary" id="saveNowBtn">💾 Guardar y publicar ahora</button>
+      <button type="button" class="btn btn-primary" id="saveNowBtn">Guardar y publicar</button>
     </div>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="notice" id="firebaseNotice">
-    <strong>💡 Sincronización en vivo entre dispositivos:</strong> Cada cambio que hagas aquí se guarda automáticamente al instante. Si subís los archivos a un hosting (Netlify, Vercel, GitHub Pages) y pegás tus datos de Firebase en <code>firebase-config.js</code>, cuando edites un regalo o subas una foto desde tu compu se actualizará en vivo en el celular de ella sin que tenga que recargar.
-  </div>
-
   <section class="panel">
     <h2>
-      <span>⚙️ Configuración General</span>
+      <span>Configuración General</span>
       <span style="font-size:12px;font-weight:500;color:#93c5fd" id="lastSavedText">Listo para editar</span>
     </h2>
     <div class="grid-2">
@@ -403,7 +429,7 @@ input[type="checkbox"]{
       </label>
       <label class="field">
         Subtítulo superior
-        <input type="text" id="cfgSub" placeholder="Calendario de adviento · 25 regalos">
+        <input type="text" id="cfgSub" placeholder="Calendario de Adviento · 25 Sorpresas">
       </label>
     </div>
     <div style="margin-top:14px">
@@ -425,9 +451,9 @@ input[type="checkbox"]{
         <input type="text" id="cfgPin" placeholder="1234">
       </label>
       <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn btn-ghost" id="exportBtn">⬇️ Exportar respaldo (.json)</button>
+        <button type="button" class="btn btn-ghost" id="exportBtn">Exportar respaldo (.json)</button>
         <label class="btn btn-ghost" style="margin:0;cursor:pointer">
-          ⬆️ Importar respaldo
+          Importar respaldo
           <input type="file" id="importInput" accept="application/json" style="display:none">
         </label>
       </div>
@@ -436,14 +462,14 @@ input[type="checkbox"]{
 
   <section class="panel">
     <h2>
-      <span>🎁 Los 25 Regalos (Edición en vivo)</span>
-      <span style="font-size:13px;color:#93c5fd">25 días</span>
+      <span>Los 25 Regalos (Edición en vivo)</span>
+      <span style="font-size:13px;color:#93c5fd">Fotos, PDFs y audios soportados</span>
     </h2>
     <div class="cards" id="cardsContainer"></div>
   </section>
 </div>
 
-<div class="toast" id="toast">✓ Cambios publicados en vivo</div>
+<div class="toast" id="toast">Cambios publicados en vivo</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -452,39 +478,42 @@ input[type="checkbox"]{
 <script>
 const DEFAULT_DATA = {
   para: "mi amor",
-  subtitulo: "Calendario de adviento · 25 regalos",
-  intro: "Cada día de diciembre hay un regalo esperándote. Algunos son virtuales y otros te los doy en persona. Con amor, tu novio.",
+  subtitulo: "Calendario de Adviento · 25 Sorpresas",
+  intro: "Cada día de diciembre hay un detalle esperándote. Algunos son virtuales y otros te los doy en persona. Con amor, tu novio.",
   bloquearDiasFuturos: false,
+  resetEpoch: 1,
   regalos: [
-    {tipo:"virtual",emoji:"💌",titulo:"Una cartita",texto:"Hace 3 meses que mis días son mejores. Gracias por ser vos. Este es el primero de muchos regalitos.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🍫",titulo:"Chocolate",texto:"Hoy te toca un chocolate de los que más te gustan. Reclamalo con un abrazo.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🎶",titulo:"Nuestra playlist",texto:"Armé una lista con las canciones que me hacen pensar en vos. Escuchala con auriculares.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🎬",titulo:"Vale por una peli",texto:"Vos elegís la peli, yo pongo los pochoclos y el sillón. Canjeable cuando quieras.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🧦",titulo:"Medias navideñas",texto:"Unas medias calentitas, aunque haga calor. Son para estrenar en Navidad.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🍦",titulo:"Vale por un helado",texto:"Un helado del gusto que quieras, en la heladería que elijas. Hoy invito yo.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"📸",titulo:"Mi foto favorita",texto:"Esta es la foto nuestra que más me gusta, y te cuento por qué cuando nos veamos.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🕯️",titulo:"Velita aromática",texto:"Para que armes tu rinconcito de relax. La probamos juntos.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"💆",titulo:"Vale por un masaje",texto:"20 minutos de masaje, con la música que quieras. Sin apuro.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🌷",titulo:"Una flor",texto:"Una flor para vos, porque sí.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🍝",titulo:"Cena hecha por mí",texto:"Cocino yo lo que me pidas. Lo prometo: no me quemo (mucho).",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🎤",titulo:"Canción dedicada",texto:"Esta canción habla de nosotros. Dale play y fijate qué parte te hace acordar a algo.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"📔",titulo:"Mini álbum",texto:"Unas fotos nuestras impresas para que las tengas siempre cerca.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🌅",titulo:"Atardecer con mate",texto:"Vale por un atardecer en la Costanera, con mate y facturas.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🧸",titulo:"Un peluchito",texto:"Para que te acompañe cuando yo no esté. Se llama como vos quieras.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🔮",titulo:"Predicciones 2027",texto:"Tres cosas que sé que vamos a hacer juntos el año que viene. Guardalas.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🛋️",titulo:"Día de pijama",texto:"Vale por un día entero de pijama, series y cero obligaciones.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🍪",titulo:"Galletitas caseras",texto:"Las hago yo, así que si salen raras, igual las comés con una sonrisa.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"💙",titulo:"20 razones",texto:"Veinte razones por las que te quiero. Escribí las tuyas abajo y me las mostrás.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🚗",titulo:"Escapada de un día",texto:"Elegí un lugar cerca de la ciudad y nos vamos un día, solos nosotros.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"✨",titulo:"Algo azul",texto:"Un detalle azul, como vos. Es para que lo uses y pienses en mí.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🎞️",titulo:"Video sorpresa",texto:"Un videito corto con momentos nuestros. Preparate para emocionarte.",link:"",imagen:"",pieFoto:""},
-    {tipo:"virtual",emoji:"🌟",titulo:"Vale por un deseo",texto:"Un deseo a tu elección, dentro de lo razonable. Canjealo cuando quieras.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🎄",titulo:"Regalo de Nochebuena",texto:"Se abre juntos, antes de la cena. Es el primero de nuestra primera Navidad.",link:"",imagen:"",pieFoto:""},
-    {tipo:"fisico",emoji:"🎁",titulo:"Regalo de Navidad",texto:"Feliz Navidad, mi amor. Este es el regalo grande, y no es nada comparado con lo que sos para mí.",link:"",imagen:"",pieFoto:""}
+    {tipo:"virtual",titulo:"Una cartita",texto:"Hace 3 meses que mis días son mejores. Gracias por ser vos. Este es el primero de muchos regalitos.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Chocolate",texto:"Hoy te toca un chocolate de los que más te gustan. Reclamalo con un abrazo.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Nuestra playlist",texto:"Armé una lista con las canciones que me hacen pensar en vos. Escuchala con auriculares.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Vale por una peli",texto:"Vos elegís la peli, yo pongo los pochoclos y el sillón. Canjeable cuando quieras.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Medias navideñas",texto:"Unas medias calentitas, aunque haga calor. Son para estrenar en Navidad.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Vale por un helado",texto:"Un helado del gusto que quieras, en la heladería que elijas. Hoy invito yo.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Mi foto favorita",texto:"Esta es la foto nuestra que más me gusta, y te cuento por qué cuando nos veamos.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Velita aromática",texto:"Para que armes tu rinconcito de relax. La probamos juntos.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Vale por un masaje",texto:"20 minutos de masaje, con la música que quieras. Sin apuro.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Una flor",texto:"Una flor para vos, porque sí.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Cena hecha por mí",texto:"Cocino yo lo que me pidas. Lo prometo: no me quemo (mucho).",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Canción dedicada",texto:"Esta canción habla de nosotros. Dale play y fijate qué parte te hace acordar a algo.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Mini álbum",texto:"Unas fotos nuestras impresas para que las tengas siempre cerca.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Atardecer con mate",texto:"Vale por un atardecer en la Costanera, con mate y facturas.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Un peluchito",texto:"Para que te acompañe cuando yo no esté. Se llama como vos quieras.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Predicciones 2027",texto:"Tres cosas que sé que vamos a hacer juntos el año que viene. Guardalas.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Día de pijama",texto:"Vale por un día entero de pijama, series y cero obligaciones.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Galletitas caseras",texto:"Las hago yo, así que si salen raras, igual las comés con una sonrisa.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"20 razones",texto:"Veinte razones por las que te quiero. Escribí las tuyas abajo y me las mostrás.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Escapada de un día",texto:"Elegí un lugar cerca de la ciudad y nos vamos un día, solos nosotros.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Algo azul",texto:"Un detalle azul, como vos. Es para que lo uses y pienses en mí.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Video sorpresa",texto:"Un videito corto con momentos nuestros. Preparate para emocionarte.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"virtual",titulo:"Vale por un deseo",texto:"Un deseo a tu elección, dentro de lo razonable. Canjealo cuando quieras.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Regalo de Nochebuena",texto:"Se abre juntos, antes de la cena. Es el primero de nuestra primera Navidad.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""},
+    {tipo:"fisico",titulo:"Regalo de Navidad",texto:"Feliz Navidad, mi amor. Este es el regalo grande, y no es nada comparado con lo que sos para mí.",link:"",imagen:"",pieFoto:"",pdfData:"",pdfName:""}
   ]
 };
 
-const STORAGE_DATA_KEY = 'adviento-azul-data-v2';
+const STORAGE_DATA_KEY = 'adviento-azul-data-v3';
+const STORAGE_OPEN_KEY = 'adviento-azul-open-v3';
+const STORAGE_EPOCH_KEY = 'adviento-azul-epoch-v3';
 const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
 
 let appData = structuredClone(DEFAULT_DATA);
@@ -496,7 +525,6 @@ try {
   if (saved && Array.isArray(saved.regalos)) appData = saved;
 } catch(e) {}
 
-// PIN de acceso al panel separado
 const getPin = () => localStorage.getItem(STORAGE_PIN_KEY) || '1234';
 const lockScreen = document.getElementById('lockScreen');
 if (sessionStorage.getItem('adviento-admin-unlocked') === '1') {
@@ -513,13 +541,12 @@ document.getElementById('pinForm').addEventListener('submit', (e) => {
   }
 });
 
-// Conectar Firebase si está configurado
 if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIREBASE_CONFIG.databaseURL.includes('TU_PROYECTO')) {
   try {
     firebase.initializeApp(window.FIREBASE_CONFIG);
     dbRef = firebase.database().ref('calendario_adviento');
     const badge = document.getElementById('syncBadge');
-    badge.textContent = '● En vivo en la nube (Firebase)';
+    badge.textContent = 'En vivo en la nube (Firebase)';
     badge.classList.remove('local');
     document.getElementById('firebaseNotice').style.display = 'none';
 
@@ -539,20 +566,21 @@ if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIRE
   }
 }
 
-function showToast(msg = '✓ Cambios publicados en vivo') {
+function showToast(msg = 'Cambios publicados en vivo') {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._tid);
-  t._tid = setTimeout(() => t.classList.remove('show'), 2400);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-function persistData(immediate = false) {
+function persistData(immediate = false, customToast = null) {
   const run = () => {
     try {
       localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
     } catch (e) {
-      alert('El almacenamiento local está lleno (probá usar imágenes más livianas).');
+      alert('Se alcanzó el límite de almacenamiento local. Probá usar una foto o PDF más liviano (máx. 4 MB).');
+      return;
     }
     if (dbRef) {
       dbRef.set(appData).then(() => {
@@ -561,7 +589,7 @@ function persistData(immediate = false) {
     } else {
       document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
     }
-    if (immediate) showToast();
+    if (immediate) showToast(customToast || 'Cambios publicados en vivo');
   };
 
   clearTimeout(saveTimer);
@@ -569,8 +597,7 @@ function persistData(immediate = false) {
   else saveTimer = setTimeout(run, 350);
 }
 
-// Optimización automática de imagen subida para carga rápida y compatibilidad total
-function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+function compressImageFile(file, maxWidth = 960, quality = 0.84) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -597,6 +624,19 @@ function compressImageFile(file, maxWidth = 900, quality = 0.82) {
   });
 }
 
+function readFileAsDataUrl(file, maxMb = 4.5, label = 'archivo') {
+  return new Promise((resolve, reject) => {
+    if (file.size > maxMb * 1024 * 1024) {
+      reject(new Error(`El ${label} pesa más de ${maxMb} MB. Comprimilo un poco antes de subirlo para que cargue rápido en el celular.`));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error(`No se pudo leer el ${label}.`));
+    reader.readAsDataURL(file);
+  });
+}
+
 function hydrateForm() {
   document.getElementById('cfgPara').value = appData.para || '';
   document.getElementById('cfgSub').value = appData.subtitulo || '';
@@ -613,12 +653,23 @@ document.getElementById('cfgPin').addEventListener('change', e => {
   const v = e.target.value.trim();
   if (v) {
     localStorage.setItem(STORAGE_PIN_KEY, v);
-    showToast('✓ PIN actualizado');
+    showToast('PIN actualizado');
   }
 });
 document.getElementById('saveNowBtn').addEventListener('click', () => persistData(true));
 
-// Exportar / Importar respaldo
+// Botón exclusivo del admin para reiniciar las cajas abiertas (funciona tanto en local como en Firebase)
+document.getElementById('resetDoorsBtn').addEventListener('click', () => {
+  if (!confirm('¿Cerrar todas las cajas abiertas para volver a probar desde cero?')) return;
+  const nextEpoch = Date.now();
+  appData.resetEpoch = nextEpoch;
+  try {
+    localStorage.setItem(STORAGE_OPEN_KEY, '{}');
+    localStorage.setItem(STORAGE_EPOCH_KEY, String(nextEpoch));
+  } catch(e) {}
+  persistData(true, 'Cajas reiniciadas (cerradas de nuevo)');
+});
+
 document.getElementById('exportBtn').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(appData, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
@@ -637,7 +688,7 @@ document.getElementById('importInput').addEventListener('change', (e) => {
         appData = parsed;
         hydrateForm();
         renderCards();
-        persistData(true);
+        persistData(true, 'Respaldo importado');
       } else {
         alert('El archivo no tiene el formato correcto.');
       }
@@ -664,21 +715,15 @@ function renderCards() {
           ${i === 24 ? '<span>Navidad</span>' : ''}
         </div>
         <select data-field="tipo" style="width:auto;padding:6px 10px;font-size:12px">
-          <option value="virtual" ${r.tipo === 'virtual' ? 'selected' : ''}>✨ Virtual</option>
-          <option value="fisico" ${r.tipo === 'fisico' ? 'selected' : ''}>🎁 En persona</option>
+          <option value="virtual" ${r.tipo === 'virtual' ? 'selected' : ''}>Sorpresa virtual</option>
+          <option value="fisico" ${r.tipo === 'fisico' ? 'selected' : ''}>Regalo en persona</option>
         </select>
       </div>
 
-      <div class="row-inline">
-        <label class="field">
-          Emoji
-          <input type="text" class="emoji-input" data-field="emoji" value="${escapeHtml(r.emoji || '')}" maxlength="4">
-        </label>
-        <label class="field">
-          Título del regalo
-          <input type="text" data-field="titulo" value="${escapeHtml(r.titulo || '')}">
-        </label>
-      </div>
+      <label class="field">
+        Título del regalo
+        <input type="text" data-field="titulo" value="${escapeHtml(r.titulo || '')}">
+      </label>
 
       <label class="field">
         Mensaje / dedicatoria
@@ -690,18 +735,43 @@ function renderCards() {
         <input type="url" data-field="link" placeholder="https://..." value="${escapeHtml(r.link || '')}">
       </label>
 
-      <div class="img-box">
+      <div class="attach-box">
         <div class="img-preview" ${r.imagen ? '' : 'hidden'}>
           <img src="${r.imagen || ''}" alt="Vista previa día ${i + 1}">
         </div>
-        <div class="img-actions">
-          <label class="upload-label">
-            📷 ${r.imagen ? 'Cambiar foto' : 'Subir foto'}
-            <input type="file" accept="image/*" class="file-input">
-          </label>
-          <button type="button" class="btn-danger remove-img-btn" ${r.imagen ? '' : 'hidden'}>Quitar</button>
+
+        <div class="pdf-pill" ${r.pdfData ? '' : 'hidden'}>
+          <span class="pdf-name-label">PDF: ${escapeHtml(r.pdfName || 'documento.pdf')}</span>
+          <button type="button" class="btn-danger remove-pdf-btn">Quitar PDF</button>
         </div>
-        <input type="text" data-field="pieFoto" placeholder="Texto escrito en el marco Polaroid (opcional)" value="${escapeHtml(r.pieFoto || '')}" ${r.imagen ? '' : 'hidden'}>
+
+        <div class="audio-pill" ${r.audioData ? '' : 'hidden'}>
+          <div class="audio-pill-head">
+            <span class="audio-name-label">Audio: ${escapeHtml(r.audioName || 'audio.mp3')}</span>
+            <button type="button" class="btn-danger remove-audio-btn">Quitar audio</button>
+          </div>
+          <audio controls class="admin-audio-preview" src="${r.audioData || ''}"></audio>
+        </div>
+
+        <div class="attach-actions">
+          <label class="upload-label img-upload-label">
+            ${r.imagen ? 'Cambiar foto' : 'Subir foto'}
+            <input type="file" accept="image/*" class="file-img-input">
+          </label>
+          <button type="button" class="btn-danger remove-img-btn" ${r.imagen ? '' : 'hidden'}>Quitar foto</button>
+
+          <label class="upload-label pdf-upload-label">
+            ${r.pdfData ? 'Cambiar PDF' : 'Subir PDF'}
+            <input type="file" accept="application/pdf,.pdf" class="file-pdf-input">
+          </label>
+
+          <label class="upload-label audio-upload-label">
+            ${r.audioData ? 'Cambiar audio' : 'Subir audio'}
+            <input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac" class="file-audio-input">
+          </label>
+        </div>
+
+        <input type="text" data-field="pieFoto" placeholder="Texto en el marco Polaroid (opcional)" value="${escapeHtml(r.pieFoto || '')}" ${r.imagen ? '' : 'hidden'}>
       </div>
     `;
 
@@ -714,14 +784,15 @@ function renderCards() {
       });
     });
 
-    const fileInput = card.querySelector('.file-input');
+    // Manejo de foto
+    const imgInput = card.querySelector('.file-img-input');
     const previewDiv = card.querySelector('.img-preview');
     const previewImg = previewDiv.querySelector('img');
-    const removeBtn = card.querySelector('.remove-img-btn');
+    const removeImgBtn = card.querySelector('.remove-img-btn');
     const pieInput = card.querySelector('[data-field="pieFoto"]');
-    const uploadLabel = card.querySelector('.upload-label');
+    const imgLabel = card.querySelector('.img-upload-label');
 
-    fileInput.addEventListener('change', async (e) => {
+    imgInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
@@ -729,25 +800,91 @@ function renderCards() {
         appData.regalos[i].imagen = dataUrl;
         previewImg.src = dataUrl;
         previewDiv.hidden = false;
-        removeBtn.hidden = false;
+        removeImgBtn.hidden = false;
         pieInput.hidden = false;
-        uploadLabel.childNodes[0].textContent = '📷 Cambiar foto ';
-        persistData(true);
+        imgLabel.childNodes[0].textContent = 'Cambiar foto ';
+        persistData(true, 'Foto subida y publicada');
       } catch (err) {
         alert('No se pudo procesar la imagen.');
       }
     });
 
-    removeBtn.addEventListener('click', () => {
+    removeImgBtn.addEventListener('click', () => {
       appData.regalos[i].imagen = '';
       appData.regalos[i].pieFoto = '';
       previewImg.src = '';
       previewDiv.hidden = true;
-      removeBtn.hidden = true;
+      removeImgBtn.hidden = true;
       pieInput.hidden = true;
       pieInput.value = '';
-      uploadLabel.childNodes[0].textContent = '📷 Subir foto ';
-      persistData(true);
+      imgLabel.childNodes[0].textContent = 'Subir foto ';
+      persistData(true, 'Foto eliminada');
+    });
+
+    // Manejo de PDF
+    const pdfInput = card.querySelector('.file-pdf-input');
+    const pdfPill = card.querySelector('.pdf-pill');
+    const pdfNameLabel = card.querySelector('.pdf-name-label');
+    const removePdfBtn = card.querySelector('.remove-pdf-btn');
+    const pdfLabel = card.querySelector('.pdf-upload-label');
+
+    pdfInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const pdfDataUrl = await readFileAsDataUrl(file, 4.5, 'PDF');
+        appData.regalos[i].pdfData = pdfDataUrl;
+        appData.regalos[i].pdfName = file.name;
+        pdfNameLabel.textContent = 'PDF: ' + file.name;
+        pdfPill.hidden = false;
+        pdfLabel.childNodes[0].textContent = 'Cambiar PDF ';
+        persistData(true, 'PDF subido y publicado');
+      } catch (err) {
+        alert(err.message || 'No se pudo cargar el PDF.');
+      }
+    });
+
+    removePdfBtn.addEventListener('click', () => {
+      appData.regalos[i].pdfData = '';
+      appData.regalos[i].pdfName = '';
+      pdfPill.hidden = true;
+      pdfLabel.childNodes[0].textContent = 'Subir PDF ';
+      persistData(true, 'PDF eliminado');
+    });
+
+    // Manejo de Audio
+    const audioInput = card.querySelector('.file-audio-input');
+    const audioPill = card.querySelector('.audio-pill');
+    const audioNameLabel = card.querySelector('.audio-name-label');
+    const audioPreview = card.querySelector('.admin-audio-preview');
+    const removeAudioBtn = card.querySelector('.remove-audio-btn');
+    const audioLabel = card.querySelector('.audio-upload-label');
+
+    audioInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const audioDataUrl = await readFileAsDataUrl(file, 4.5, 'audio');
+        appData.regalos[i].audioData = audioDataUrl;
+        appData.regalos[i].audioName = file.name;
+        audioNameLabel.textContent = 'Audio: ' + file.name;
+        audioPreview.src = audioDataUrl;
+        audioPill.hidden = false;
+        audioLabel.childNodes[0].textContent = 'Cambiar audio ';
+        persistData(true, 'Audio subido y publicado');
+      } catch (err) {
+        alert(err.message || 'No se pudo cargar el audio.');
+      }
+    });
+
+    removeAudioBtn.addEventListener('click', () => {
+      appData.regalos[i].audioData = '';
+      appData.regalos[i].audioName = '';
+      audioPreview.pause();
+      audioPreview.removeAttribute('src');
+      audioPill.hidden = true;
+      audioLabel.childNodes[0].textContent = 'Subir audio ';
+      persistData(true, 'Audio eliminado');
     });
 
     container.appendChild(card);
@@ -755,7 +892,7 @@ function renderCards() {
 }
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
