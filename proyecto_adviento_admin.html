@@ -519,11 +519,60 @@ const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
 let appData = structuredClone(DEFAULT_DATA);
 let dbRef = null;
 let saveTimer = null;
+let firebaseLoaded = false;
+
+function openIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+    const req = indexedDB.open('adviento-azul-idb', 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains('store')) {
+        req.result.createObjectStore('store');
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSaveData(data) {
+  try {
+    const db = await openIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('store', 'readwrite');
+      tx.objectStore('store').put(data, STORAGE_DATA_KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+}
+
+async function idbLoadData() {
+  try {
+    const db = await openIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('store', 'readonly');
+      const req = tx.objectStore('store').get(STORAGE_DATA_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    return null;
+  }
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || 'null');
   if (saved && Array.isArray(saved.regalos)) appData = saved;
 } catch(e) {}
+
+idbLoadData().then((saved) => {
+  if (!firebaseLoaded && saved && Array.isArray(saved.regalos)) {
+    appData = saved;
+    hydrateForm();
+    renderCards();
+  }
+});
 
 const getPin = () => localStorage.getItem(STORAGE_PIN_KEY) || '1234';
 const lockScreen = document.getElementById('lockScreen');
@@ -554,8 +603,10 @@ if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIRE
     dbRef.once('value').then((snap) => {
       const val = snap.val();
       if (val && Array.isArray(val.regalos)) {
+        firebaseLoaded = true;
         appData = val;
-        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+        try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData)); } catch (e) {}
+        idbSaveData(appData);
         hydrateForm();
         renderCards();
       } else {
@@ -580,16 +631,16 @@ function persistData(immediate = false, customToast = null) {
     try {
       localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
     } catch (e) {
-      alert('Se alcanzó el límite de almacenamiento local. Probá usar una foto o PDF más liviano (máx. 4 MB).');
-      return;
+      // Si supera el límite de localStorage (~5 MB), IndexedDB y Firebase lo guardan igual
     }
+    idbSaveData(appData);
     if (dbRef) {
       dbRef.set(appData).then(() => {
         document.getElementById('lastSavedText').textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
       }).catch((err) => {
         console.error('Error al guardar en Firebase:', err);
         document.getElementById('lastSavedText').textContent = 'Error al sincronizar con Firebase';
-        showToast('Error al guardar en la nube: revisá las reglas de Firebase');
+        showToast('Error al guardar en la nube: revisá las reglas o el tamaño en Firebase');
       });
     } else {
       document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
@@ -629,12 +680,8 @@ function compressImageFile(file, maxWidth = 960, quality = 0.84) {
   });
 }
 
-function readFileAsDataUrl(file, maxMb = 4.5, label = 'archivo') {
+function readFileAsDataUrl(file, label = 'archivo') {
   return new Promise((resolve, reject) => {
-    if (file.size > maxMb * 1024 * 1024) {
-      reject(new Error(`El ${label} pesa más de ${maxMb} MB. Comprimilo un poco antes de subirlo para que cargue rápido en el celular.`));
-      return;
-    }
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => reject(new Error(`No se pudo leer el ${label}.`));
@@ -837,7 +884,7 @@ function renderCards() {
       const file = e.target.files[0];
       if (!file) return;
       try {
-        const pdfDataUrl = await readFileAsDataUrl(file, 4.5, 'PDF');
+        const pdfDataUrl = await readFileAsDataUrl(file, 'PDF');
         appData.regalos[i].pdfData = pdfDataUrl;
         appData.regalos[i].pdfName = file.name;
         pdfNameLabel.textContent = 'PDF: ' + file.name;
@@ -869,7 +916,7 @@ function renderCards() {
       const file = e.target.files[0];
       if (!file) return;
       try {
-        const audioDataUrl = await readFileAsDataUrl(file, 4.5, 'audio');
+        const audioDataUrl = await readFileAsDataUrl(file, 'audio');
         appData.regalos[i].audioData = audioDataUrl;
         appData.regalos[i].audioName = file.name;
         audioNameLabel.textContent = 'Audio: ' + file.name;
