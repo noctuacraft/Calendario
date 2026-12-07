@@ -987,11 +987,60 @@ let openedDoors = {};
 let activeModalIndex = null;
 let currentPdfBlobUrl = null;
 let currentAudioBlobUrl = null;
+let firebaseLoaded = false;
+
+function openIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+    const req = indexedDB.open('adviento-azul-idb', 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains('store')) {
+        req.result.createObjectStore('store');
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSaveData(data) {
+  try {
+    const db = await openIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('store', 'readwrite');
+      tx.objectStore('store').put(data, STORAGE_DATA_KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+}
+
+async function idbLoadData() {
+  try {
+    const db = await openIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('store', 'readonly');
+      const req = tx.objectStore('store').get(STORAGE_DATA_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    return null;
+  }
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || 'null');
   if (saved && Array.isArray(saved.regalos)) appData = saved;
 } catch(e) {}
+
+idbLoadData().then((saved) => {
+  if (!firebaseLoaded && saved && Array.isArray(saved.regalos)) {
+    syncResetEpoch(saved.resetEpoch);
+    appData = saved;
+    renderAll();
+  }
+});
 
 try {
   openedDoors = JSON.parse(localStorage.getItem(STORAGE_OPEN_KEY) || '{}') || {};
@@ -1037,9 +1086,11 @@ if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIRE
     dbRef.on('value', (snap) => {
       const val = snap.val();
       if (val && Array.isArray(val.regalos)) {
+        firebaseLoaded = true;
         syncResetEpoch(val.resetEpoch);
         appData = val;
         try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData)); } catch(e) {}
+        idbSaveData(appData);
         renderAll();
       }
     });
