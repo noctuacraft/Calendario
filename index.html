@@ -923,13 +923,13 @@ dialog::backdrop{
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
         <div class="pdf-meta">
-          <strong id="dPdfName">Archivo adjunto.pdf</strong>
-          <small>Documento PDF incluido</small>
+          <strong id="dPdfName">Archivo adjunto</strong>
+          <small id="dPdfSubtitle">Archivo incluido</small>
         </div>
       </div>
       <div class="pdf-actions">
-        <a class="pdf-btn" id="dPdfLink" href="#" target="_blank" rel="noopener">Abrir PDF</a>
-        <a class="pdf-dl-btn" id="dPdfDownload" href="#" download="documento.pdf" title="Descargar PDF" aria-label="Descargar PDF">
+        <a class="pdf-btn" id="dPdfLink" href="#" target="_blank" rel="noopener">Abrir</a>
+        <a class="pdf-dl-btn" id="dPdfDownload" href="#" download="archivo" title="Descargar archivo" aria-label="Descargar archivo">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
       </div>
@@ -1122,7 +1122,7 @@ function escapeHtml(str) {
 function dataUrlToBlobUrl(dataUrl) {
   const parts = dataUrl.split(',');
   const mimeMatch = parts[0].match(/:(.*?);/);
-  const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+  const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
   const binary = atob(parts[1]);
   const len = binary.length;
   const bytes = new Uint8Array(len);
@@ -1156,7 +1156,7 @@ function renderGrid() {
         badges += '<span class="attach-pill" title="Incluye fotografía"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>';
       }
       if (r.pdfData) {
-        badges += '<span class="attach-pill" title="Incluye PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>';
+        badges += '<span class="attach-pill" title="Incluye archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>';
       }
       if (r.audioData) {
         badges += '<span class="attach-pill" title="Incluye audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>';
@@ -1284,11 +1284,42 @@ function fillModalContent(i) {
   const pdfSrc = String(r.pdfData || '').trim();
   if (pdfSrc && pdfSrc.startsWith('data:')) {
     currentPdfBlobUrl = dataUrlToBlobUrl(pdfSrc);
-    const pdfName = r.pdfName || ('Sorpresa-dia-' + (i + 1) + '.pdf');
-    E('dPdfName').textContent = pdfName;
-    E('dPdfLink').href = currentPdfBlobUrl;
-    E('dPdfDownload').href = currentPdfBlobUrl;
-    E('dPdfDownload').download = pdfName;
+    const fileName = r.pdfName || ('Sorpresa-dia-' + (i + 1) + '.pdf');
+    const ext = (fileName.split('.').pop() || '').toLowerCase();
+    const isHtml = ext === 'html' || ext === 'htm';
+    const isPdf = ext === 'pdf';
+    const isArchive = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2'].includes(ext);
+    const canPreview = isHtml || isPdf || ['txt', 'svg', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'mp4', 'webm'].includes(ext);
+
+    E('dPdfName').textContent = fileName;
+    E('dPdfSubtitle').textContent = isPdf
+      ? 'Documento PDF incluido'
+      : isHtml
+        ? 'Página HTML interactiva'
+        : isArchive
+          ? 'Archivo comprimido incluido'
+          : 'Archivo adjunto incluido';
+
+    const linkBtn = E('dPdfLink');
+    const dlBtn = E('dPdfDownload');
+    linkBtn.href = currentPdfBlobUrl;
+    dlBtn.href = currentPdfBlobUrl;
+    dlBtn.download = fileName;
+
+    if (canPreview) {
+      linkBtn.removeAttribute('download');
+      linkBtn.target = '_blank';
+      linkBtn.textContent = isPdf ? 'Abrir PDF' : isHtml ? 'Abrir página' : 'Abrir archivo';
+      dlBtn.hidden = false;
+      dlBtn.style.display = '';
+    } else {
+      linkBtn.download = fileName;
+      linkBtn.removeAttribute('target');
+      linkBtn.textContent = 'Descargar';
+      dlBtn.hidden = true;
+      dlBtn.style.display = 'none';
+    }
+
     E('dPdfWrap').hidden = false;
     E('dPdfWrap').style.display = 'flex';
   }
