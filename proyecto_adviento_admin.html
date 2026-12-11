@@ -793,8 +793,8 @@ function renderCards() {
         </div>
 
         <div class="pdf-pill" ${r.pdfData ? '' : 'hidden'}>
-          <span class="pdf-name-label">PDF: ${escapeHtml(r.pdfName || 'documento.pdf')}</span>
-          <button type="button" class="btn-danger remove-pdf-btn">Quitar PDF</button>
+          <span class="pdf-name-label">Archivo: ${escapeHtml(r.pdfName || 'archivo')}</span>
+          <button type="button" class="btn-danger remove-pdf-btn">Quitar archivo</button>
         </div>
 
         <div class="audio-pill" ${r.audioData ? '' : 'hidden'}>
@@ -813,8 +813,8 @@ function renderCards() {
           <button type="button" class="btn-danger remove-img-btn" ${r.imagen ? '' : 'hidden'}>Quitar foto</button>
 
           <label class="upload-label pdf-upload-label">
-            ${r.pdfData ? 'Cambiar PDF' : 'Subir PDF'}
-            <input type="file" accept="application/pdf,.pdf" class="file-pdf-input">
+            ${r.pdfData ? 'Cambiar archivo' : 'Subir archivo'}
+            <input type="file" class="file-pdf-input">
           </label>
 
           <label class="upload-label audio-upload-label">
@@ -873,7 +873,7 @@ function renderCards() {
       persistData(true, 'Foto eliminada');
     });
 
-    // Manejo de PDF
+    // Manejo de archivo adjunto (PDF, HTML, ZIP, etc.)
     const pdfInput = card.querySelector('.file-pdf-input');
     const pdfPill = card.querySelector('.pdf-pill');
     const pdfNameLabel = card.querySelector('.pdf-name-label');
@@ -884,15 +884,15 @@ function renderCards() {
       const file = e.target.files[0];
       if (!file) return;
       try {
-        const pdfDataUrl = await readFileAsDataUrl(file, 'PDF');
+        const pdfDataUrl = await readFileAsDataUrl(file, 'archivo');
         appData.regalos[i].pdfData = pdfDataUrl;
         appData.regalos[i].pdfName = file.name;
-        pdfNameLabel.textContent = 'PDF: ' + file.name;
+        pdfNameLabel.textContent = 'Archivo: ' + file.name;
         pdfPill.hidden = false;
-        pdfLabel.childNodes[0].textContent = 'Cambiar PDF ';
-        persistData(true, 'PDF subido y publicado');
+        pdfLabel.childNodes[0].textContent = 'Cambiar archivo ';
+        persistData(true, 'Archivo subido y publicado');
       } catch (err) {
-        alert(err.message || 'No se pudo cargar el PDF.');
+        alert(err.message || 'No se pudo cargar el archivo.');
       }
     });
 
@@ -900,8 +900,8 @@ function renderCards() {
       appData.regalos[i].pdfData = '';
       appData.regalos[i].pdfName = '';
       pdfPill.hidden = true;
-      pdfLabel.childNodes[0].textContent = 'Subir PDF ';
-      persistData(true, 'PDF eliminado');
+      pdfLabel.childNodes[0].textContent = 'Subir archivo ';
+      persistData(true, 'Archivo eliminado');
     });
 
     // Manejo de Audio
