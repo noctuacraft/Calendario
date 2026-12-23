@@ -518,6 +518,7 @@ const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
 
 let appData = structuredClone(DEFAULT_DATA);
 let dbRef = null;
+let remoteData = null; // copia de lo que ya está en la nube
 let saveTimer = null;
 let firebaseLoaded = false;
 
@@ -605,12 +606,14 @@ if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.databaseURL && !window.FIRE
       if (val && Array.isArray(val.regalos)) {
         firebaseLoaded = true;
         appData = val;
+        remoteData = structuredClone(val);
         try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData)); } catch (e) {}
         idbSaveData(appData);
         hydrateForm();
         renderCards();
       } else {
-        dbRef.set(appData);
+        const inicial = structuredClone(appData);
+        dbRef.set(inicial).then(() => { remoteData = inicial; });
       }
     });
   } catch (err) {
@@ -626,6 +629,22 @@ function showToast(msg = 'Cambios publicados en vivo') {
   t._tid = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
+// Solo lo que cambió: mandar todo el calendario junto supera el límite de Firebase
+function cambiosPendientes() {
+  const cambios = {};
+  const distinto = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
+  Object.keys(appData).forEach((k) => {
+    if (k !== 'regalos' && distinto(appData[k], remoteData[k])) cambios[k] = appData[k];
+  });
+  appData.regalos.forEach((r, i) => {
+    const antes = (remoteData.regalos || [])[i] || {};
+    new Set([...Object.keys(r), ...Object.keys(antes)]).forEach((k) => {
+      if (distinto(r[k], antes[k])) cambios['regalos/' + i + '/' + k] = r[k] ?? null;
+    });
+  });
+  return cambios;
+}
+
 function persistData(immediate = false, customToast = null) {
   const run = () => {
     try {
@@ -634,18 +653,31 @@ function persistData(immediate = false, customToast = null) {
       // Si supera el límite de localStorage (~5 MB), IndexedDB y Firebase lo guardan igual
     }
     idbSaveData(appData);
-    if (dbRef) {
-      dbRef.set(appData).then(() => {
-        document.getElementById('lastSavedText').textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-      }).catch((err) => {
-        console.error('Error al guardar en Firebase:', err);
-        document.getElementById('lastSavedText').textContent = 'Error al sincronizar con Firebase';
-        showToast('Error al guardar en la nube: revisá las reglas o el tamaño en Firebase');
-      });
-    } else {
-      document.getElementById('lastSavedText').textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    const estado = document.getElementById('lastSavedText');
+    const listo = () => { if (immediate) showToast(customToast || 'Cambios publicados en vivo'); };
+    if (!dbRef) {
+      estado.textContent = 'Guardado · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      listo();
+      return;
     }
-    if (immediate) showToast(customToast || 'Cambios publicados en vivo');
+    if (!remoteData) {
+      estado.textContent = 'Todavía no cargó la nube';
+      showToast('NO se publicó: esperá unos segundos, recargá y probá de nuevo');
+      return;
+    }
+    const cambios = cambiosPendientes();
+    if (!Object.keys(cambios).length) { listo(); return; }
+    const enviado = structuredClone(appData);
+    estado.textContent = 'Subiendo… no cierres la página';
+    dbRef.update(cambios).then(() => {
+      remoteData = enviado;
+      estado.textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      listo();
+    }).catch((err) => {
+      console.error('Error al guardar en Firebase:', err);
+      estado.textContent = 'Error al sincronizar: ' + err.message;
+      showToast('Error al guardar en la nube');
+    });
   };
 
   clearTimeout(saveTimer);
