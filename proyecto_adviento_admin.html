@@ -343,6 +343,10 @@ input[type="checkbox"]{
 .upload-label:hover{background:rgba(59,130,246,.32)}
 .upload-label input{display:none}
 
+.extras-list{display:flex;flex-direction:column;gap:6px}
+.extras-list:empty{display:none}
+.upload-label.extras-upload-label{flex-basis:100%;background:rgba(16,185,129,.2);border-color:rgba(52,211,153,.55)}
+
 .toast{
   position:fixed;
   bottom:22px;
@@ -389,6 +393,7 @@ input[type="checkbox"]{
   margin:0;
   font-size:30px;
 }
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -515,6 +520,10 @@ const STORAGE_DATA_KEY = 'adviento-azul-data-v3';
 const STORAGE_OPEN_KEY = 'adviento-azul-open-v3';
 const STORAGE_EPOCH_KEY = 'adviento-azul-epoch-v3';
 const STORAGE_PIN_KEY = 'adviento-azul-admin-pin';
+// Firebase no acepta textos de más de 10 MB: un archivo de unos 7 MB ya llega a ese límite
+const MAX_ARCHIVO = 9800000;
+const listaExtras = (r) => Object.values((r && r.extras) || {});
+let cola = Promise.resolve();
 
 let appData = structuredClone(DEFAULT_DATA);
 let dbRef = null;
@@ -639,6 +648,14 @@ function cambiosPendientes() {
   appData.regalos.forEach((r, i) => {
     const antes = (remoteData.regalos || [])[i] || {};
     new Set([...Object.keys(r), ...Object.keys(antes)]).forEach((k) => {
+      if (k === 'extras') {
+        // cada archivo por separado, para no volver a subir los que ya están
+        const nuevos = listaExtras(r), viejos = listaExtras(antes);
+        for (let j = 0; j < Math.max(nuevos.length, viejos.length); j++) {
+          if (distinto(nuevos[j], viejos[j])) cambios['regalos/' + i + '/extras/' + j] = nuevos[j] ?? null;
+        }
+        return;
+      }
       if (distinto(r[k], antes[k])) cambios['regalos/' + i + '/' + k] = r[k] ?? null;
     });
   });
@@ -665,18 +682,30 @@ function persistData(immediate = false, customToast = null) {
       showToast('NO se publicó: esperá unos segundos, recargá y probá de nuevo');
       return;
     }
-    const cambios = cambiosPendientes();
-    if (!Object.keys(cambios).length) { listo(); return; }
-    const enviado = structuredClone(appData);
-    estado.textContent = 'Subiendo… no cierres la página';
-    dbRef.update(cambios).then(() => {
-      remoteData = enviado;
-      estado.textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-      listo();
-    }).catch((err) => {
-      console.error('Error al guardar en Firebase:', err);
-      estado.textContent = 'Error al sincronizar: ' + err.message;
-      showToast('Error al guardar en la nube');
+    // una subida detrás de la otra, y los archivos grandes de a uno
+    cola = cola.then(async () => {
+      const cambios = cambiosPendientes();
+      if (!Object.keys(cambios).length) { listo(); return; }
+      const enviado = structuredClone(appData);
+      const chicos = {}, grandes = [];
+      Object.entries(cambios).forEach(([k, v]) => {
+        if (JSON.stringify(v).length > 500000) grandes.push({ [k]: v });
+        else chicos[k] = v;
+      });
+      const tandas = (Object.keys(chicos).length ? [chicos] : []).concat(grandes);
+      try {
+        for (let n = 0; n < tandas.length; n++) {
+          estado.textContent = 'Subiendo ' + (n + 1) + ' de ' + tandas.length + '… no cierres la página';
+          await dbRef.update(tandas[n]);
+        }
+        remoteData = enviado;
+        estado.textContent = 'Sincronizado en vivo · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+        listo();
+      } catch (err) {
+        console.error('Error al guardar en Firebase:', err);
+        estado.textContent = 'Error al sincronizar: ' + err.message;
+        showToast('Error al guardar en la nube');
+      }
     });
   };
 
@@ -837,6 +866,8 @@ function renderCards() {
           <audio controls class="admin-audio-preview" src="${r.audioData || ''}"></audio>
         </div>
 
+        <div class="extras-list"></div>
+
         <div class="attach-actions">
           <label class="upload-label img-upload-label">
             ${r.imagen ? 'Cambiar foto' : 'Subir foto'}
@@ -852,6 +883,11 @@ function renderCards() {
           <label class="upload-label audio-upload-label">
             ${r.audioData ? 'Cambiar audio' : 'Subir audio'}
             <input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac" class="file-audio-input">
+          </label>
+
+          <label class="upload-label extras-upload-label">
+            + Agregar más archivos (podés elegir varios)
+            <input type="file" multiple class="file-extras-input">
           </label>
         </div>
 
@@ -969,6 +1005,50 @@ function renderCards() {
       audioPill.hidden = true;
       audioLabel.childNodes[0].textContent = 'Subir audio ';
       persistData(true, 'Audio eliminado');
+    });
+
+    // Archivos de más: fotos, audios, videos o lo que sea, todos los que quieras
+    const extrasInput = card.querySelector('.file-extras-input');
+    const extrasList = card.querySelector('.extras-list');
+    const pintarExtras = () => {
+      extrasList.innerHTML = '';
+      listaExtras(appData.regalos[i]).forEach((x, j) => {
+        const fila = document.createElement('div');
+        fila.className = 'pdf-pill';
+        fila.innerHTML = '<span>' + (j + 1) + '. ' + escapeHtml(x.nombre) + '</span><button type="button" class="btn-danger">Quitar</button>';
+        fila.querySelector('button').addEventListener('click', () => {
+          const lista = listaExtras(appData.regalos[i]);
+          lista.splice(j, 1);
+          appData.regalos[i].extras = lista;
+          pintarExtras();
+          persistData(true, 'Archivo eliminado');
+        });
+        extrasList.appendChild(fila);
+      });
+    };
+    pintarExtras();
+
+    extrasInput.addEventListener('change', async (e) => {
+      const elegidos = Array.from(e.target.files);
+      const rechazados = [];
+      let sumados = 0;
+      for (const file of elegidos) {
+        try {
+          const esFoto = /^image\/(jpeg|png|webp|bmp)$/.test(file.type);
+          const data = esFoto ? await compressImageFile(file) : await readFileAsDataUrl(file, 'archivo');
+          if (data.length > MAX_ARCHIVO) { rechazados.push(file.name + ' (pesa demasiado)'); continue; }
+          const lista = listaExtras(appData.regalos[i]);
+          lista.push({ nombre: file.name, data });
+          appData.regalos[i].extras = lista;
+          sumados++;
+        } catch (err) {
+          rechazados.push(file.name + ' (no se pudo leer)');
+        }
+      }
+      e.target.value = '';
+      pintarExtras();
+      if (sumados) persistData(true, sumados + (sumados === 1 ? ' archivo publicado' : ' archivos publicados'));
+      if (rechazados.length) alert('No se subieron:\n' + rechazados.join('\n') + '\n\nEl máximo por archivo es de unos 7 MB. Para algo más grande, subilo a Drive y pegá el enlace.');
     });
 
     container.appendChild(card);
